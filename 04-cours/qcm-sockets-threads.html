@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM de révision : sockets, threads, mutex, sémaphores</title>
+<meta name="claude:search" content="QCM interactif de révision en français pour des étudiants de BTS informatique. On choisit un thème (sockets et réseau, ou threads, mutex et sémaphores), on répond à 16 questions à choix unique, puis on voit le score et les chapitres à relire. Apparence sobre, fond clair et cartes blanches. Aussi appelé quiz ou test de connaissances.">
+<style>
+  :root { --bleu:#1f3864; --bleu2:#2f5496; --ok:#1e7b3a; --ko:#b3261e; --fond:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--fond); color:#222; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { color:var(--bleu); font-size: 1.6rem; margin: 0 0 4px; }
+  .sous { color:#555; margin:0 0 18px; }
+  .barre { height:8px; background:#dde3ee; border-radius:4px; overflow:hidden; margin: 8px 0 20px; }
+  .barre > div { height:100%; background:var(--bleu2); width:0; transition: width .3s; }
+  .carte { background:#fff; border:1px solid #cfd6e4; border-radius:12px; padding:22px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+  .num { color:var(--bleu2); font-weight:bold; font-size:.95rem; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .chap { color:#666; font-weight:normal; }
+  .question { font-size:1.3rem; margin:8px 0 18px; line-height:1.4; }
+  code { font-family: Consolas, monospace; background:#f1ecec; padding:0 4px; border-radius:3px; color:#9c2a00; }
+  .options { display:grid; gap:10px; }
+  .opt { text-align:left; font-size:1.12rem; padding:14px 16px; border:2px solid #cfd6e4; background:#fff; border-radius:10px; cursor:pointer; line-height:1.35; font-family:inherit; color:#222; }
+  .opt:hover:not(:disabled) { border-color:var(--bleu2); background:#f0f5ff; }
+  .opt:focus-visible, button:focus-visible { outline:3px solid #ffbf47; outline-offset:2px; }
+  .opt.choisi { border-color:var(--bleu2); background:#e8f0ff; }
+  .opt.bon { border-color:var(--ok); background:#e6f5ea; }
+  .opt.mauvais { border-color:var(--ko); background:#fdeceb; }
+  .opt:disabled { cursor:default; color:#222; }
+  .actions { margin-top:18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button.principal { font-size:1.1rem; padding:12px 22px; border:0; border-radius:8px; background:var(--bleu2); color:#fff; cursor:pointer; font-family:inherit; }
+  button.principal:disabled { background:#aab5cc; cursor:not-allowed; }
+  button.second { font-size:1rem; padding:11px 18px; border:2px solid var(--bleu2); border-radius:8px; background:#fff; color:var(--bleu2); cursor:pointer; font-family:inherit; }
+  .retour { margin-top:16px; padding:14px 16px; border-radius:10px; font-size:1.05rem; line-height:1.45; }
+  .retour.ok { background:#e6f5ea; border-left:6px solid var(--ok); }
+  .retour.ko { background:#fdeceb; border-left:6px solid var(--ko); }
+  .score { font-size:2.4rem; color:var(--bleu); margin: 6px 0; }
+  ul.rev { line-height:1.5; padding-left:20px; }
+  .discret { color:#666; font-size:.92rem; margin-top:14px; }
+  .choix { display:grid; gap:14px; grid-template-columns: 1fr 1fr; }
+  @media (max-width:640px) { .choix { grid-template-columns: 1fr; } }
+  .tuile { text-align:left; background:#fff; border:2px solid #cfd6e4; border-radius:12px; padding:20px; cursor:pointer; font-family:inherit; color:#222; }
+  .tuile:hover { border-color:var(--bleu2); background:#f0f5ff; }
+  .tuile h2 { margin:0 0 6px; color:var(--bleu); font-size:1.25rem; }
+  .tuile p { margin:0; color:#444; line-height:1.4; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titre">QCM de révision</h1>
+  <p class="sous" id="sous">Choisissez un thème. Les réponses sont mélangées à chaque essai.</p>
+  <div class="barre" aria-hidden="true"><div id="progression"></div></div>
+  <div id="zone"></div>
+  <p class="discret" id="astuce">Astuce : touches 1 à 4 pour choisir, Entrée pour valider puis passer à la suite.</p>
+</main>
+
+<script>
+/* La bonne réponse est toujours en premier dans les données : l'ordre est mélangé à l'affichage. */
+const QUIZ = {
+  sockets: {
+    titre: "Les sockets et la communication réseau",
+    desc: "16 questions : adresses et ports, TCP et UDP, cycle de vie du socket, flux d'octets, erreurs, sécurité.",
+    questions: [
+      { chap: "Chapitre 3", q: "Qu'est-ce qui identifie un socket ?",
+        opts: ["Une adresse IP et un numéro de port", "Un nom de fichier et un numéro de ligne", "Une adresse MAC et un nom d'utilisateur", "Uniquement le nom de la machine"],
+        expl: "Un socket est un point de terminaison désigné par une adresse IP (la machine) et un port (le programme sur la machine)." },
+      { chap: "Chapitre 2", q: "À quoi sert le <strong>numéro de port</strong> ?",
+        opts: ["À désigner le programme visé sur la machine", "À désigner la machine sur Internet", "À chiffrer les données", "À mesurer la vitesse de la connexion"],
+        expl: "L'IP est l'adresse de l'immeuble, le port est le numéro de l'appartement : il identifie le programme destinataire." },
+      { chap: "Chapitre 2", q: "TCP et UDP appartiennent à quelle couche du modèle TCP/IP ?",
+        opts: ["La couche transport", "La couche application", "La couche accès réseau", "La couche internet"],
+        expl: "Ce sont les deux protocoles de la couche transport. HTTP, SMTP ou DNS sont dans la couche application, IP dans la couche internet." },
+      { chap: "Chapitre 4", q: "Pour une visioconférence en direct, quel protocole de transport choisit-on le plus souvent ?",
+        opts: ["UDP : mieux vaut perdre une image que prendre du retard", "TCP : aucune image ne doit se perdre", "Aucun : la vidéo n'utilise pas de socket", "ICMP, le protocole de ping"],
+        expl: "Une image qui arrive trop tard est inutile. UDP évite les retransmissions qui rendraient l'appel saccadé." },
+      { chap: "Chapitre 5", q: "Combien de messages comporte la poignée de main d'établissement d'une connexion TCP ?",
+        opts: ["Trois : SYN, SYN+ACK, ACK", "Deux : demande et réponse", "Quatre : demande, réponse, vérification, fin", "Un seul : le SYN"],
+        expl: "Le client envoie SYN, le serveur répond SYN+ACK, le client confirme par ACK. Ensuite seulement les données circulent." },
+      { chap: "Chapitre 5", q: "Que fait TCP lorsqu'un acquittement n'arrive pas dans le délai prévu ?",
+        opts: ["Il retransmet les données", "Il ferme immédiatement la connexion", "Il ignore la perte", "Il passe en UDP"],
+        expl: "L'émetteur considère que les données se sont perdues et les renvoie : c'est la retransmission." },
+      { chap: "Chapitre 5", q: "Quelle est la différence entre contrôle de flux et contrôle de congestion ?",
+        opts: ["Le premier protège le récepteur, le second protège le réseau", "Le premier protège le réseau, le second protège le récepteur", "Les deux désignent la même chose", "Le premier concerne UDP, le second TCP"],
+        expl: "Le contrôle de flux (fenêtre annoncée par le récepteur) évite de submerger celui qui reçoit. Le contrôle de congestion évite de saturer le réseau." },
+      { chap: "Chapitre 7", q: "Quel est l'ordre des étapes côté <strong>serveur</strong> ?",
+        opts: ["Créer, lier à un port, écouter, accepter", "Écouter, créer, accepter, lier", "Créer, se connecter, écouter, accepter", "Lier, créer, accepter, écouter"],
+        expl: "Le serveur crée son socket, le lie à un port connu, passe en écoute, puis accepte les clients un par un." },
+      { chap: "Chapitre 7", q: "Un serveur TCP a 4 clients connectés. Combien de sockets manipule-t-il ?",
+        opts: ["5 : un socket d'écoute et un socket de service par client", "1 seul, partagé entre tous les clients", "4, un par client", "8, deux par client"],
+        expl: "Le socket d'écoute reste ouvert pour accueillir de nouveaux clients, et chaque client accepté reçoit son propre socket de service." },
+      { chap: "Chapitre 7", q: "Qui a besoin d'un <strong>port connu à l'avance</strong> ?",
+        opts: ["Le serveur : sinon personne ne sait où le joindre", "Le client : sinon il ne peut pas se connecter", "Les deux, avec le même numéro", "Aucun des deux"],
+        expl: "Le client reçoit automatiquement un port éphémère. Seul le serveur doit être joignable à une adresse et un port fixes." },
+      { chap: "Chapitre 8", q: "Un client envoie trois messages à la suite sur une connexion TCP. Que peut recevoir le serveur ?",
+        opts: ["Les trois messages en un seul bloc d'octets", "Obligatoirement trois lectures distinctes", "Seulement le premier message", "Les messages dans un ordre aléatoire"],
+        expl: "TCP transporte un flux d'octets sans frontières : les envois peuvent être regroupés ou coupés. C'est au protocole de délimiter les messages." },
+      { chap: "Chapitre 8", q: "Une lecture sur un socket TCP renvoie 0 octet. Que cela signifie-t-il ?",
+        opts: ["L'autre côté a fermé la connexion proprement", "Il n'y a rien à lire pour l'instant", "Une erreur réseau s'est produite", "Le message était vide"],
+        expl: "Zéro octet signale la fin du flux : l'autre côté a fermé. Il faut alors fermer son propre socket." },
+      { chap: "Chapitre 9", q: "Pourquoi un serveur qui traite un seul client à la fois est-il problématique ?",
+        opts: ["Un client lent bloque tous les suivants", "Il consomme trop de mémoire", "Il ne peut pas utiliser TCP", "Il ne peut pas lire de messages"],
+        expl: "Pendant qu'il attend ce client, il ne s'occupe de personne d'autre. On utilise des threads, un pool de threads ou le multiplexage." },
+      { chap: "Chapitre 11", q: "Un client reçoit « Connection refused ». Quelle est la cause la plus probable ?",
+        opts: ["Aucun programme n'écoute sur ce port de la machine", "Le pare-feu ignore silencieusement la demande", "Le nom de domaine est inconnu", "Le câble réseau est débranché"],
+        expl: "La machine répond mais personne n'écoute sur ce port. Un pare-feu qui ignore la demande provoque plutôt un délai dépassé (timeout)." },
+      { chap: "Chapitre 13", q: "Quel outil permet de lister les sockets ouverts sur une machine ?",
+        opts: ["ss ou netstat", "ping", "nslookup", "traceroute"],
+        expl: "ss et netstat affichent les ports en écoute, les connexions et leur état. ping teste la joignabilité, nslookup le DNS." },
+      { chap: "Chapitre 12", q: "Quel mécanisme chiffre les échanges entre un navigateur et un site web ?",
+        opts: ["TLS (HTTPS)", "Le NAT", "Le pare-feu", "Le DNS"],
+        expl: "TLS apporte le chiffrement, l'authentification du serveur par un certificat et le contrôle d'intégrité. Le pare-feu filtre, le NAT traduit les adresses." },
+    ]
+  },
+  threads: {
+    titre: "Threads, mutex et sémaphores",
+    desc: "16 questions : threads, conditions de concurrence, mutex, sémaphores, interblocage, problèmes classiques.",
+    questions: [
+      { chap: "Chapitre 2", q: "Que partagent les threads d'un même processus ?",
+        opts: ["La mémoire globale et le tas", "Leur pile", "Leurs registres", "Leur compteur d'instruction"],
+        expl: "La pile, les registres et l'endroit où en est chaque thread lui sont propres. Les variables globales et la mémoire allouée dynamiquement sont communes." },
+      { chap: "Chapitre 1", q: "Sur un processeur à un seul cœur, peut-on faire de la concurrence ?",
+        opts: ["Oui, en alternant les tâches", "Non, il faut au moins deux cœurs", "Oui, mais seulement avec des processus", "Non, c'est interdit par le système"],
+        expl: "La concurrence est l'alternance de tâches. Le parallélisme réel, lui, demande plusieurs cœurs." },
+      { chap: "Chapitre 2", q: "Dans quel ordre l'ordonnanceur exécute-t-il les threads ?",
+        opts: ["Dans un ordre imprévisible, à ne jamais supposer", "Dans l'ordre de création", "Du plus court au plus long", "Toujours le même, de manière déterministe"],
+        expl: "L'ordonnanceur décide seul. Un programme qui dépend d'un « bon ordre » finira par échouer." },
+      { chap: "Chapitre 3", q: "Pourquoi « ajouter 1 à un compteur partagé » n'est-il pas sûr sans protection ?",
+        opts: ["Ce sont trois étapes (lire, calculer, écrire) qui peuvent être entrecoupées", "L'addition est trop lente", "Le compilateur refuse cette instruction", "Un compteur ne peut pas être partagé"],
+        expl: "Entre la lecture et l'écriture, un autre thread peut modifier la valeur : une mise à jour est alors perdue." },
+      { chap: "Chapitre 3", q: "Deux distributeurs retirent 700 € d'un compte de 1 000 € en même temps, et le solde passe à −400 €. Que fallait-il rendre indivisible ?",
+        opts: ["Le test du solde et le retrait", "L'affichage du solde", "L'impression du ticket", "Le choix du montant"],
+        expl: "Le test et le retrait forment une section critique : ils doivent être exécutés sans qu'un autre thread s'intercale." },
+      { chap: "Chapitre 3", q: "Qu'est-ce qu'une <strong>section critique</strong> ?",
+        opts: ["Un code qui accède à une ressource partagée et ne doit être exécuté que par un thread à la fois", "Un code qui plante", "Un code très long", "Un code exécuté une seule fois au démarrage"],
+        expl: "C'est la portion à protéger par exclusion mutuelle (mutex)." },
+      { chap: "Chapitre 5", q: "Qui peut déverrouiller un mutex ?",
+        opts: ["Le thread qui l'a verrouillé", "N'importe quel thread", "Uniquement le thread principal", "Le système, automatiquement après une seconde"],
+        expl: "Le mutex a un propriétaire. C'est une différence importante avec le sémaphore." },
+      { chap: "Chapitre 5", q: "Un thread oublie de déverrouiller un mutex. Que se passe-t-il ?",
+        opts: ["Les autres threads qui en ont besoin restent bloqués", "Le mutex se libère tout seul", "Le programme plante immédiatement", "Rien, c'est sans conséquence"],
+        expl: "Le programme se fige. D'où l'intérêt du verrou à portée limitée, qui libère automatiquement à la sortie du bloc." },
+      { chap: "Chapitre 5", q: "Un thread lit des données sur le réseau, lentement, <em>en tenant un mutex</em>. Pourquoi est-ce une mauvaise idée ?",
+        opts: ["Tous les threads qui ont besoin du mutex attendent pendant toute la lecture", "Le réseau devient plus lent", "Le mutex se corrompt", "La lecture échoue forcément"],
+        expl: "Il ne faut jamais faire d'opération lente sous verrou : la section critique doit rester la plus courte possible." },
+      { chap: "Chapitre 6", q: "Un sémaphore est initialisé à 3. Que fait le 4e thread qui l'acquiert ?",
+        opts: ["Il attend qu'une place se libère", "Il passe quand même", "Il plante", "Il remet le compteur à 3"],
+        expl: "Le compteur est à 0 : plus de place. Le thread attend qu'un autre libère." },
+      { chap: "Chapitre 6", q: "À quoi sert un sémaphore initialisé à <strong>0</strong> ?",
+        opts: ["À signaler un événement : un thread attend, un autre le réveille", "À interdire tout accès", "À remplacer un mutex", "À limiter à un seul thread"],
+        expl: "Comme la sonnette d'un comptoir : le thread attend tant qu'aucun autre n'a libéré le sémaphore." },
+      { chap: "Chapitre 6", q: "Quelle est la différence essentielle entre un mutex et un sémaphore binaire ?",
+        opts: ["Le mutex a un propriétaire, pas le sémaphore", "Le sémaphore est toujours plus rapide", "Le mutex peut compter jusqu'à N", "Il n'y en a aucune"],
+        expl: "Seul le thread qui a verrouillé un mutex peut le déverrouiller. N'importe quel thread peut libérer un sémaphore." },
+      { chap: "Chapitre 4", q: "Le thread A tient le verrou 1 et attend le verrou 2 ; B tient le verrou 2 et attend le verrou 1. Quel est le problème et le remède ?",
+        opts: ["Un interblocage ; prendre toujours les verrous dans le même ordre", "Une famine ; augmenter la priorité de B", "Un livelock ; relancer les threads", "Une condition de concurrence ; ajouter un troisième verrou"],
+        expl: "C'est un interblocage (attente circulaire). Un ordre global sur les verrous rend le cycle impossible." },
+      { chap: "Chapitre 8", q: "Producteur-consommateur avec un tampon de taille limitée : quels outils faut-il ?",
+        opts: ["Deux sémaphores (places libres, éléments) et un mutex", "Un seul mutex", "Aucun outil, les threads s'organisent seuls", "Un thread supplémentaire qui surveille"],
+        expl: "Un sémaphore bloque le producteur si le tampon est plein, l'autre bloque le consommateur s'il est vide, et le mutex protège le tampon." },
+      { chap: "Chapitre 9", q: "Un programme concurrent a donné le bon résultat 1 000 fois de suite. Est-il correct ?",
+        opts: ["Pas forcément : les bugs de concurrence sont rares et dépendent du timing", "Oui, 1 000 essais prouvent sa correction", "Oui, si le résultat est toujours identique", "Non, il est forcément faux"],
+        expl: "Un test réussi ne prouve rien. Il faut raisonner sur les accès partagés et utiliser des outils de détection." },
+      { chap: "Chapitre 7", q: "À quoi sert une <strong>variable de condition</strong> ?",
+        opts: ["À dormir jusqu'à ce qu'une condition devienne vraie, en s'utilisant avec un mutex", "À stocker un booléen partagé sans protection", "À créer un thread", "À remplacer le sémaphore dans tous les cas"],
+        expl: "Elle évite l'attente active : le thread libère le mutex en s'endormant, puis est réveillé par un autre thread et revérifie la condition." },
+    ]
+  }
+};
+
+const zone = document.getElementById("zone");
+const prog = document.getElementById("progression");
+const titre = document.getElementById("titre");
+const sous = document.getElementById("sous");
+const astuce = document.getElementById("astuce");
+let theme = null, serie = [], i = 0, choix = null, valide = false, score = 0, rates = [];
+
+function melanger(a) {
+  const b = a.slice();
+  for (let k = b.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [b[k], b[j]] = [b[j], b[k]]; }
+  return b;
+}
+
+function accueil() {
+  theme = null; prog.style.width = "0";
+  titre.textContent = "QCM de révision";
+  sous.textContent = "Choisissez un thème. Les réponses sont mélangées à chaque essai.";
+  astuce.style.display = "none";
+  zone.innerHTML = `<div class="choix">` + Object.entries(QUIZ).map(([cle, t]) =>
+    `<button class="tuile" data-t="${cle}"><h2>${t.titre}</h2><p>${t.desc}</p></button>`).join("") + `</div>`;
+  zone.querySelectorAll(".tuile").forEach(b => b.addEventListener("click", () => demarrer(b.dataset.t)));
+}
+
+function demarrer(cle) {
+  theme = cle;
+  const T = QUIZ[cle];
+  serie = T.questions.map(q => {
+    const ordre = melanger(q.opts.map((o, k) => k));
+    return { ...q, ordre, bon: ordre.indexOf(0) };
+  });
+  i = 0; score = 0; rates = []; choix = null; valide = false;
+  titre.textContent = T.titre;
+  sous.textContent = `${serie.length} questions. Une seule bonne réponse par question. L'explication s'affiche après validation.`;
+  astuce.style.display = "";
+  afficher();
+}
+
+function afficher() {
+  if (i >= serie.length) return fin();
+  const Q = serie[i];
+  prog.style.width = (i / serie.length * 100) + "%";
+  zone.innerHTML = `
+    <section class="carte" aria-live="polite">
+      <div class="num"><span>Question ${i + 1} / ${serie.length}</span><span class="chap">Cours : ${Q.chap}</span></div>
+      <div class="question">${Q.q}</div>
+      <div class="options" role="radiogroup" aria-label="Réponses">
+        ${Q.ordre.map((src, k) => `<button class="opt" role="radio" aria-checked="false" data-k="${k}"><strong>${k + 1}.</strong> ${Q.opts[src]}</button>`).join("")}
+      </div>
+      <div id="retour"></div>
+      <div class="actions"><button class="principal" id="valider" disabled>Valider</button></div>
+    </section>`;
+  choix = null; valide = false;
+  zone.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choisir(+b.dataset.k)));
+  document.getElementById("valider").addEventListener("click", action);
+}
+
+function choisir(k) {
+  if (valide) return;
+  choix = k;
+  zone.querySelectorAll(".opt").forEach(b => {
+    const sel = +b.dataset.k === k;
+    b.classList.toggle("choisi", sel);
+    b.setAttribute("aria-checked", sel ? "true" : "false");
+  });
+  document.getElementById("valider").disabled = false;
+}
+
+function action() { if (!valide) return valider(); i++; afficher(); }
+
+function valider() {
+  if (choix === null) return;
+  const Q = serie[i];
+  valide = true;
+  const bon = choix === Q.bon;
+  if (bon) score++; else rates.push(i);
+  zone.querySelectorAll(".opt").forEach(b => {
+    const k = +b.dataset.k;
+    b.disabled = true; b.classList.remove("choisi");
+    if (k === Q.bon) b.classList.add("bon"); else if (k === choix) b.classList.add("mauvais");
+  });
+  document.getElementById("retour").innerHTML =
+    `<div class="retour ${bon ? "ok" : "ko"}"><strong>${bon ? "Bonne réponse." : "Pas tout à fait."}</strong> ${Q.expl}</div>`;
+  const v = document.getElementById("valider");
+  v.textContent = i === serie.length - 1 ? "Voir le résultat" : "Question suivante";
+  v.focus();
+}
+
+function fin() {
+  prog.style.width = "100%";
+  const n = serie.length;
+  const chapitres = [...new Set(rates.map(r => serie[r].chap))].sort((x, y) => parseInt(x.replace(/\D/g, "")) - parseInt(y.replace(/\D/g, "")));
+  const msg = score === n ? "Parfait : les notions sont solides."
+    : score >= n * 0.75 ? "Bien : relisez les points manqués."
+    : score >= n * 0.5 ? "Correct, mais plusieurs notions sont à revoir."
+    : "À revoir : reprenez les chapitres indiqués ci-dessous.";
+  zone.innerHTML = `
+    <section class="carte">
+      <div class="num">Résultat</div>
+      <div class="score">${score} / ${n}</div>
+      <p>${msg}</p>
+      ${rates.length ? `<p>À relire dans le cours : <strong>${chapitres.join(", ")}</strong></p>
+      <ul class="rev">${rates.map(r => `<li><strong>Q${r + 1}</strong> (${serie[r].chap}) : ${serie[r].expl}</li>`).join("")}</ul>` : ""}
+      <div class="actions">
+        <button class="principal" id="rejouer">Recommencer ce QCM</button>
+        <button class="second" id="autre">Choisir un autre thème</button>
+      </div>
+    </section>`;
+  document.getElementById("rejouer").addEventListener("click", () => demarrer(theme));
+  document.getElementById("autre").addEventListener("click", accueil);
+}
+
+document.addEventListener("keydown", e => {
+  if (theme === null || i >= serie.length) return;
+  const nb = serie[i].ordre.length;
+  if (!valide && e.key >= "1" && e.key <= String(nb)) choisir(+e.key - 1);
+  else if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); if (choix !== null || valide) action(); }
+});
+
+accueil();
+</script>
+</body>
+</html>

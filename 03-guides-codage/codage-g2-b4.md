@@ -1,0 +1,163 @@
+# Guide de codage pas à pas : groupe 2, binôme B4
+
+Vous êtes **B4** du groupe 2. Vos stories : US-04, US-10 (sprint 1), US-13, US-14 (sprint 2). Ce guide vous accompagne **TODO par TODO**, dans l'ordre du code de départ.
+
+**Règles de travail**
+
+- Pilote et copilote : l'un tape, l'autre relit et réfléchit. Échangez les rôles toutes les 30 minutes.
+- Un TODO = un petit pas : compilez, lancez les tests de la story, **committez**. Zéro avertissement du compilateur.
+- Lisez le test d'abord : un test rouge dit exactement ce qui est attendu. Un test « en attente » n'est pas encore actif : supprimez sa ligne `EN_ATTENTE` quand vous commencez la story.
+- Commit : `type: ce qui change (US-xx)` avec `feat`, `fix`, `test`, `docs`, `refactor` ou `chore`. Un commit par petit pas.
+- Git en console. Visual Studio sert à ouvrir le dossier, compiler et déboguer.
+
+**Compiler et lancer les tests** (invite *Developer Command Prompt for VS 2022*, dans le dossier du dépôt) :
+
+```
+cmake -S . -B build
+cmake --build build --config Release
+build\Release\tests_unitaires.exe Journal.
+```
+
+Si `build\Release\` n'existe pas, essayez `build\tests_unitaires.exe`. `ctest` n'affiche qu'un seul test : c'est normal, tous les tests sont dans un seul exécutable.
+
+**En retard ?** Dites-le au point de séance : les branches `depart-seance-3`, `depart-seance-3bis`, `depart-seance-4` et `depart-seance-5` sont des points de reprise (voir `guide-branches-et-todo.md`).
+
+## US-04 : Détecter une IP de la liste noire (S1 et S2)
+
+**But.** Un événement venant d'une IP de la liste noire : une alerte CRITIQUE par IP.
+
+**Critères d'acceptation.**
+
+- IP vue 3 fois : 1 alerte.
+- IP non listée : aucune.
+- Liste vide : aucune.
+
+**Branche :** `feature/us-04-liste-noire` · **Fichiers :** src/regles.cpp (detecterListeNoire) · **Tests :** ListeNoire.* (3 tests)
+
+**Pour commencer.**
+
+```
+git fetch origin --prune
+git switch main
+git pull
+git switch -c feature/us-04-liste-noire
+```
+
+### Étape 0 : écrire les tests à trous (TDD)
+
+Dans `tests/test_regles.cpp`, complétez ces tests **avant** le code. Chaque test contient `A_COMPLETER();` : tant que vous ne l'avez pas écrit, il est **en attente** (ni vert ni rouge, la CI reste verte). Dès que vous le remplacez par vos `EXPECT_…`, il devient actif. Inspirez-vous des tests déjà écrits au-dessus. Les tests déjà écrits de la story commencent par `EN_ATTENTE(...)` : **supprimez cette ligne** pour les activer.
+
+- `ListeNoire.IpNonListee` : ip Non Listee
+- `ListeNoire.ListeVide` : liste Vide
+
+```
+cmake -S . -B build
+cmake --build build --config Release
+build\Release\tests_unitaires.exe ListeNoire.
+```
+
+### Fonction `detecterListeNoire` (`src/regles.cpp`)
+
+#### Étape 1 : TODO 1
+
+**À faire.** Pour chaque entrée : si son IP est dans listeNoire (contient) et pas encore signalée,
+
+**Vérifier.** Compilez (zéro avertissement), lancez `tests_unitaires.exe ListeNoire.`.
+
+**Commit.** `feat: detecterListeNoire, TODO 1 (US-04)`
+
+#### Étape 2 : TODO 2
+
+**À faire.** ajouter creerAlerte(3, "ListeNoire", e.ip, "adresse IP de la liste noire : " + e.ip, e.horodatage)
+
+**Vérifier.** Compilez (zéro avertissement), lancez `tests_unitaires.exe ListeNoire.`.
+
+**Commit.** `feat: detecterListeNoire, TODO 2 (US-04)`
+
+#### Étape 3 : TODO 3
+
+**À faire.** et mémoriser l'IP (une seule alerte par IP).
+
+**Vérifier.** Compilez (zéro avertissement), lancez `tests_unitaires.exe ListeNoire.`.
+
+**Commit.** `feat: detecterListeNoire, TODO 3 (US-04)`
+
+**Pièges à éviter.** Une alerte par ligne au lieu d'une par IP.
+
+### Fin de la story
+
+1. Tous les tests `ListeNoire.*` sont verts, zéro avertissement.
+2. `git push -u origin feature/us-04-liste-noire`, ouvrez la **pull request** (modèle fourni), liez-la à la story.
+3. Complétez les diagrammes liés à la story : etat-pull-request, etat-fichier-git.
+4. Votre PR est relue par le binôme **B1**.
+
+**Bloqué ?** Essayez d'abord 15 minutes seuls, puis ouvrez le guide de codage de cette story (étiquette « si bloqué », fichier `US-04`). Toujours bloqués : levez la main.
+
+
+## US-10 : Intégration continue (S1 et S2)
+
+**But.** La CI est **fournie**. Votre travail : vérifier qu'elle tourne sur votre dépôt, provoquer volontairement un test rouge sur une branche, observer la croix, puis corriger.
+
+**Critères d'acceptation.**
+
+- Une PR affiche les coches Linux et Windows.
+- Un test cassé donne une croix rouge, la fusion est déconseillée.
+
+**Branche :** `(fournie : CI du squelette)` · **Fichiers :** .github/workflows/ci.yml (fourni) · **Tests :** CI verte sur la première PR
+
+La CI est **fournie** dans `.github/workflows/ci.yml`. Votre travail : ouvrir une première pull request, lire les étapes du job, expliquer pourquoi la coche est verte ou la croix rouge. Diagramme : etat-execution-ci.
+
+**Besoin de comprendre le code fourni ?** Essayez d'abord 15 minutes seuls, puis ouvrez le guide de cette story (étiquette « si bloqué », fichier `US-10`). Toujours bloqués : levez la main.
+
+
+## US-13 : Observer threads, mutex et sémaphore (S3 bis)
+
+**But.** Le code est **fourni** (branche `fourni/US-13-threads-mutex-semaphore`). Votre travail : l'intégrer, lancer `demo_threads`, **prédire puis observer** (compteur avec et sans mutex, parking à 2 places), exécuter ThreadSanitizer, et expliquer.
+
+**Critères d'acceptation.**
+
+- Même résultat que `analyser` avec 4 threads.
+- 4 threads × 50 000 ajouts = 200 000 avec mutex.
+- Jamais plus de 2 threads en même temps avec un sémaphore à 2 places.
+
+**Branche :** `fourni/US-13-threads-mutex-semaphore` · **Fichiers :** src/parallele.*, src/compteur.*, src/semaphore.* (fournis), outils/demo_threads.cpp · **Tests :** Parallele.*, Mutex.*, Semaphore.*
+
+**Pour commencer.** Le code est **fourni** ; votre travail est de l'**intégrer**, de le **tester** et de l'**expliquer**.
+
+1. `git merge origin/fourni/US-13-threads-mutex-semaphore` dans une branche `feature/us-13-integration`.
+2. Lancez `demo_threads` : **écrivez d'abord votre prédiction**, puis comparez avec le résultat (fiche d'expérience).
+3. Lancez `tests_unitaires.exe Mutex.` puis `Semaphore.` puis `Parallele.`.
+4. Sous Linux, le job ThreadSanitizer de la CI doit être vert ; lisez sa sortie.
+
+**Pièges à éviter.** Oublier `join()`. Confondre mutex (un seul) et sémaphore (au plus N).
+
+**Diagrammes :** thread-data-race, thread-mutex, thread-semaphore. Votre PR est relue par **B1**.
+
+**Besoin de comprendre le code fourni ?** Essayez d'abord 15 minutes seuls, puis ouvrez le guide de cette story (étiquette « si bloqué », fichier `US-13`). Toujours bloqués : levez la main.
+
+
+## US-14 : Exploiter un serveur TCP de collecte (S4)
+
+**But.** Le serveur est **fourni** (branche `fourni/US-14-serveur-tcp`). Votre travail : le compiler, le lancer, dialoguer avec `client`, lancer `rafale 4 20000`, comparer **`serveur`** et **`serveur_sans_mutex`**, et expliquer.
+
+**Critères d'acceptation.**
+
+- `PING` → `PONG` ; `LOG` valide → `OK`, invalide → `REJET` ; `STATS` ; `QUIT` → `BYE`.
+- `rafale 4 20000` : `STATS requetes=80005`.
+- Avec `serveur_sans_mutex` : un total inférieur (varie).
+
+**Branche :** `fourni/US-14-serveur-tcp` · **Fichiers :** app/serveur.cpp, outils/client.cpp, outils/rafale.cpp (fournis) · **Tests :** Protocole.* ; en réel : rafale 4 20000
+
+**Pour commencer.** Le code est **fourni** ; votre travail est de l'**intégrer**, de le **tester** et de l'**expliquer**.
+
+1. `git merge origin/fourni/US-14-serveur-tcp` dans une branche `feature/us-14-integration`.
+2. Compilez `serveur`, `client`, `rafale` ; lancez le serveur dans une console, puis `client` dans une autre (`PING`, `LOG`, `STATS`, `QUIT`).
+3. Lancez `rafale 4 20000` : le serveur doit répondre `STATS requetes=80005`. Comparez avec `serveur_sans_mutex`.
+4. Complétez la fiche d'exploitation et les diagrammes de la story.
+
+**Pièges à éviter.** Port 5000 déjà utilisé. Croire que « sans mutex » plante : il **perd** des requêtes sans erreur visible.
+
+**Diagrammes :** uml-sequence-serveur, uml-deploiement-reseau, etat-connexion-client. Votre PR est relue par **B1**.
+
+**Besoin de comprendre le code fourni ?** Essayez d'abord 15 minutes seuls, puis ouvrez le guide de cette story (étiquette « si bloqué », fichier `US-14`). Toujours bloqués : levez la main.
+

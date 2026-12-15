@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kanban CyberLog 2027 groupe 2</title>
+<meta name="claude:search" content="Tableau kanban du mini-projet Cyber CyberLog 2027 sur six séances (S1, S2, S3, S3 bis, S4, S5). Deux vues : un planning qui montre, pour chaque séance, chaque groupe et chaque binôme, qui fait quoi, et un kanban à quatre colonnes dont les cartes se déplacent à la main. Aspect sobre de tableau de projet d'équipe.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan : tableau de bord d'équipe, fond neutre bleuté, une couleur par binôme, état = pastille. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#18212f; --muted:#5b6678; --line:#d9dfe8;
+  --accent:#2457d6; --accent-ink:#ffffff;
+  --b1:#0f766e; --b2:#b45309; --b3:#6d28d9; --b4:#be185d; --bt:#475569;
+  --s0:#94a3b8; --s1:#2457d6; --s2:#d97706; --s3:#16a34a;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141c; --panel:#171e29; --ink:#e6ebf3; --muted:#9aa6b8; --line:#2a3443;
+  --accent:#6b93ff; --accent-ink:#0b1220;
+  --b1:#2dd4bf; --b2:#fbbf24; --b3:#a78bfa; --b4:#f472b6; --bt:#94a3b8;
+  --s0:#64748b; --s1:#6b93ff; --s2:#fbbf24; --s3:#4ade80; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --panel:#171e29; --ink:#e6ebf3; --muted:#9aa6b8; --line:#2a3443;
+  --accent:#6b93ff; --accent-ink:#0b1220;
+  --b1:#2dd4bf; --b2:#fbbf24; --b3:#a78bfa; --b4:#f472b6; --bt:#94a3b8;
+  --s0:#64748b; --s1:#6b93ff; --s2:#fbbf24; --s3:#4ade80; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);padding:20px 16px 48px}
+h1,h2,h3{text-wrap:balance;margin:0}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1500px;margin:0 auto;display:grid;gap:16px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header.top h1{font-size:28px;font-weight:700;letter-spacing:-.01em}
+header.top p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.prog{min-width:240px;display:grid;gap:6px}
+.prog .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.prog .bar i{display:block;height:100%}
+.prog .txt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 12px;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:3px 10px;cursor:pointer;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spacer{flex:1}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--muted)}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.d0{background:var(--s0)}.d1{background:var(--s1)}.d2{background:var(--s2)}.d3{background:var(--s3)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;border:1px solid currentColor;line-height:1.5}
+.tB1{color:var(--b1)}.tB2{color:var(--b2)}.tB3{color:var(--b3)}.tB4{color:var(--b4)}.tT{color:var(--bt)}
+.bB1{--c:var(--b1)}.bB2{--c:var(--b2)}.bB3{--c:var(--b3)}.bB4{--c:var(--b4)}.bT{--c:var(--bt)}
+#segG{display:none}
+.sm{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+code,.mono{font-family:var(--mono);font-size:12px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Kanban CyberLog 2027 · Groupe 2</h1>
+    <p>Six séances de 2 h (S1, S2, S3, S3 bis, S4, S5 = soutenances), deux sprints : sprint 1 = S1 + S2, sprint 2 = S3 + S3 bis + S4. Le planning montre qui fait quoi ; le kanban donne un tableau par groupe et par séance, soit 12 tableaux.</p>
+  </div>
+  <div class="prog" aria-live="polite">
+    <div class="bar" id="bar"></div>
+    <div class="txt" id="barTxt"></div>
+  </div>
+</header>
+
+<div class="ctl" role="group" aria-label="Affichage">
+  <div class="seg" id="segG" role="group" aria-label="Groupe">
+    <button id="g1" aria-pressed="true">Groupe 1 · 3 binômes</button>
+    <button id="g2" aria-pressed="false">Groupe 2 · 4 binômes</button>
+  </div>
+  <div class="seg" id="segV" role="group" aria-label="Vue">
+    <button id="vPlan" aria-pressed="true">Planning</button>
+    <button id="vKan" aria-pressed="false">Kanban par séance</button>
+  </div>
+  <div class="chips" id="chS"></div>
+  <div class="chips" id="chB"></div>
+  <span class="spacer"></span>
+  <button class="ghost" id="reset" title="Remet toutes les cartes dans À faire">Tout remettre à faire</button>
+</div>
+
+<div class="legend" id="legend"></div>
+
+<main id="main"></main>
+</div>
+
+<style>
+.plan{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.plan table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:calc(104px + var(--n,6)*310px)}
+.plan th,.plan td{vertical-align:top;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px;text-align:left}
+.plan th:last-child,.plan td:last-child{border-right:0}
+.plan tr:last-child td{border-bottom:0}
+.plan thead th{background:var(--panel);position:sticky;top:0;z-index:2;font-weight:600}
+.plan thead th small{display:block;font-weight:400;color:var(--muted);margin-top:2px;max-width:34ch}
+.plan thead th .sn{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.plan .rh{position:sticky;left:0;z-index:1;background:var(--panel);width:104px}
+.plan thead .rh{z-index:3}
+.plan .rh .tag{font-size:14px}
+.plan .rh small{display:block;color:var(--muted);margin-top:4px;font-size:12px;line-height:1.3}
+.pc{display:grid;gap:3px;padding:8px 9px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:6px;margin-bottom:8px;background:var(--bg)}
+.pc:last-child{margin-bottom:0}
+.pc .t{display:flex;gap:7px;align-items:flex-start;font-weight:600;font-size:14px}
+.pc .t .dot{margin-top:6px}
+.pc p{margin:0;color:var(--muted);font-size:13px}
+.pc .m{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted)}
+.pc .us{font-weight:600;color:var(--c)}
+.empty{color:var(--muted);font-size:13px}
+.smrow td,.smrow th{background:color-mix(in srgb,var(--panel) 92%,var(--ink))}
+</style>
+<style>
+.kan{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:12px;align-items:start;overflow-x:auto;padding-bottom:6px}
+.col{background:color-mix(in srgb,var(--bg) 70%,var(--line));border:1px solid var(--line);border-radius:10px;padding:10px;min-height:200px;display:grid;gap:8px;align-content:start}
+.col.over{outline:2px dashed var(--accent);outline-offset:-4px}
+.col h2{font-size:14px;display:flex;align-items:center;gap:8px;font-weight:600}
+.col h2 .n{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:9px 10px;display:grid;gap:5px;cursor:grab}
+.card.drag{opacity:.45}
+.card .h{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.card .h .sb{font-size:12px;color:var(--muted);font-weight:600;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.card .t{font-weight:600;font-size:14px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.card .m{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:var(--muted)}
+.card .mv{display:flex;gap:6px;justify-content:flex-end;margin-top:2px}
+.card .mv button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:1px 9px;cursor:pointer;color:var(--muted)}
+.card .mv button:hover:not(:disabled){color:var(--ink);border-color:var(--muted)}
+.card .mv button:disabled{opacity:.3;cursor:default}
+.note{color:var(--muted);font-size:13px}
+.sh{margin:0 0 12px}.sh h2{font-size:18px;font-weight:700}.sh p{margin:4px 0 0;color:var(--muted)}
+.vide{color:var(--muted);font-size:13px;padding:6px 2px}
+</style>
+
+<script>
+(function(){
+var ST=['À faire','En cours','En relecture','Fini'];
+var BIN={"1": ["B1", "B2", "B3"], "2": ["B1", "B2", "B3", "B4"]};
+var REL={"1": {"B1": "B2", "B2": "B3", "B3": "B1"}, "2": {"B1": "B2", "B2": "B3", "B3": "B4", "B4": "B1"}};
+var SMS={"1": ["B1", "B2", "B3", "B3", "B1", "-"], "2": ["B1", "B2", "B3", "B3", "B4", "-"]};
+var SEA=[{"n": 1, "code": "S1", "jour": "ven. 8/01", "nom": "Analyse, backlog, dépôt", "obj": "Backlog estimé, dépôt du groupe prêt, stories réparties par niveau, diagrammes de cadrage, première story commencée."}, {"n": 2, "code": "S2", "jour": "ven. 15/01", "nom": "Sprint 1 : US-01 à US-04, US-10", "obj": "Stories du sprint 1 fusionnées dans main, revue R1 (non notée), rétrospective du sprint 1."}, {"n": 3, "code": "S3", "jour": "mar. 19/01", "nom": "Sprint 2, début : US-05, US-06, US-11", "obj": "US-05 et US-06 codées et fusionnées, US-11 intégrée et expliquée (4 alertes dans l'intégration)."}, {"n": 4, "code": "S3 bis", "jour": "ven. 22/01", "nom": "Sprint 2, milieu : US-13 threads, mutex, sémaphore", "obj": "US-13 intégrée, fiche d'expérience remplie (prédire puis observer), ThreadSanitizer lu, diagramme des threads."}, {"n": 5, "code": "S4", "jour": "mar. 26/01", "nom": "Sprint 2, fin : US-14 serveur, revue R2, conception", "obj": "US-14 exploitée (serveur, client, rafale), revue R2 (non notée), Doxygen sans avertissement, dossier de conception complet, recette signée."}, {"n": 6, "code": "S5", "jour": "ven. 29/01", "nom": "Soutenances", "obj": "10 minutes par étudiant, en français, sur la page personnelle ; les élèves en attente restent dans la salle."}];
+var SUB={"1-B1": "US-01 + US-02 puis US-06", "1-B2": "US-03 puis US-11 + US-13", "1-B3": "US-04 + US-10 puis US-05 + US-14", "2-B1": "US-01 puis US-06", "2-B2": "US-02 puis US-05", "2-B3": "US-03 puis US-11", "2-B4": "US-04 + US-10 puis US-13 + US-14"};
+var RECETTE={"1": {"B1": "CR-01 à CR-07", "B2": "CR-08 à CR-14", "B3": "CR-15 à CR-21"}, "2": {"B1": "CR-01 à CR-05", "B2": "CR-06 à CR-10", "B3": "CR-11 à CR-15", "B4": "CR-16 à CR-21"}};
+function inv(g,b){var r=REL[g];for(var k in r){if(r[k]===b)return k;}return null;}
+/* [groupe, séance, binôme(T=tous), titre, détail, story, branche, relecture] */
+var TPL=[[1, 1, "T", "Lire l'extrait de journal et le cahier des charges", "Lire data/exemple.log (horodatage;ip;utilisateur;evenement;resultat), répondre aux questions de docs/02-analyse.md. L'enseignante répond en client.", "", "", 0], [1, 1, "T", "Backlog : estimer et ordonner avec le Product Owner", "14 stories, 26 points obligatoires. Critères d'acceptation mesurables, ordre des priorités (docs/04-backlog.md).", "", "", 0], [1, 1, "T", "Répartir les stories par niveau", "Une ou deux stories par binôme et par sprint, tableau de répartition rempli (guide-equipes-et-roles.md).", "", "", 0], [1, 1, "T", "Diagrammes de cadrage (collectifs)", "Cas d'utilisation, exigences, déploiement de la CI, blocs : version « à compléter », sur papier ou Visual Paradigm.", "", "", 0], [1, 1, "B1", "Créer le dépôt du groupe", "Depuis le modèle cyberlog2027-etudiant dans l'organisation LPROJET, nom cyberlog2027-g1 ; ajouter les binômes et l'enseignante ; tableau Kanban et issues.", "", "", 0], [1, 1, "B1", "Première story : branche et premier test", "Cloner, ouvrir le dossier dans Visual Studio, compiler, lancer tests_unitaires, créer la branche de US-01 et compléter un premier test « à trous ».", "US-01", "feature/us-01-charger-logs", 0], [1, 1, "B2", "Première story : branche et premier test", "Cloner, ouvrir le dossier dans Visual Studio, compiler, lancer tests_unitaires, créer la branche de US-03 et compléter un premier test « à trous ».", "US-03", "feature/us-03-force-brute", 0], [1, 1, "B3", "Première story : branche et premier test", "Cloner, ouvrir le dossier dans Visual Studio, compiler, lancer tests_unitaires, créer la branche de US-04 et compléter un premier test « à trous ».", "US-04", "feature/us-04-liste-noire", 0], [1, 2, "B1", "US-01 : Charger un fichier de logs", "Test d'abord, un commit par petite étape. Lire un flux ligne par ligne et construire un vecteur de LogEntry.", "US-01", "feature/us-01-charger-logs", 1], [1, 2, "B1", "US-02 : Ignorer et compter les lignes invalides", "Test d'abord, un commit par petite étape. Rendre lireLigne strict : 5 champs, horodatage entièrement numérique, événement et résultat connus, IP non vide ; compter les rejets.", "US-02", "feature/us-02-lignes-invalides", 1], [1, 2, "B1", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 2, "B2", "US-03 : Détecter la force brute (version simple)", "Test d'abord, un commit par petite étape. 5 échecs LOGIN de la même IP dans une fenêtre de 60 s : une alerte ELEVEE par IP.", "US-03", "feature/us-03-force-brute", 1], [1, 2, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 2, "B3", "US-04 : Détecter une IP de la liste noire", "Test d'abord, un commit par petite étape. Un événement venant d'une IP de la liste noire : une alerte CRITIQUE par IP.", "US-04", "feature/us-04-liste-noire", 1], [1, 2, "B3", "US-10 : vérifier la CI et provoquer un test rouge", "La CI est fournie. Voir les coches Linux et Windows sur la première PR, casser un test sur une branche, lire le journal, corriger.", "US-10", "", 0], [1, 2, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 2, "T", "Revue R1 (non notée)", "L'enseignante situe chaque binôme (niveaux 1 à 4) et pose des questions orales.", "", "", 0], [1, 2, "T", "Rétrospective du sprint 1", "Commencer / arrêter / continuer, une action décidée (docs/08-retrospectives.md).", "", "", 0], [1, 3, "B1", "US-06 : Produire un rapport trié par gravité", "Test d'abord. Assembler les règles, trier les alertes (niveau décroissant, puis date), écrire le rapport (20 alertes détaillées au plus).", "US-06", "feature/us-06-rapport", 1], [1, 4, "B1", "Terminer le sprint 2 : fiche d'expérience et Doxygen", "Suivre l'expérience de US-13 (demo_threads), terminer la story de S3, documenter en Doxygen, mettre le diagramme du binôme à jour.", "", "", 0], [1, 5, "B1", "Dossier de conception : diagrammes du binôme", "Tous les diagrammes du binôme complétés, texte de description, intégrés à docs/03-conception.md.", "", "docs/b1-conception", 1], [1, 3, "B1", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 4, "B1", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 5, "B1", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 3, "B2", "US-11 : intégrer et expliquer", "Fusionner la branche fournie, ajouter l'appel dans analyser, passer Integration.FichierExemple de 3 à 4 alertes, expliquer « rafale » et fenêtre.", "US-11", "fourni/US-11-succes-apres-echecs (à fusionner)", 1], [1, 4, "B2", "US-13 : observer threads, mutex et sémaphore", "Fusionner la branche fournie, lancer demo_threads, prédire puis observer (avec et sans mutex, parking à 2 places), lire ThreadSanitizer, expliquer.", "US-13", "fourni/US-13-threads-mutex-semaphore (à fusionner)", 1], [1, 5, "B2", "Dossier de conception : diagrammes du binôme", "Tous les diagrammes du binôme complétés, texte de description, intégrés à docs/03-conception.md.", "", "docs/b2-conception", 1], [1, 3, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 4, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 5, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 3, "B3", "US-05 : Détecter les connexions hors horaires", "Test d'abord. Un LOGIN réussi dont l'heure UTC est < 7 ou >= 20 : une alerte MOYENNE par connexion.", "US-05", "feature/us-05-hors-horaires", 1], [1, 4, "B3", "Terminer le sprint 2 : fiche d'expérience et Doxygen", "Suivre l'expérience de US-13 (demo_threads), terminer la story de S3, documenter en Doxygen, mettre le diagramme du binôme à jour.", "", "", 0], [1, 5, "B3", "US-14 : exploiter le serveur TCP", "Fusionner la branche fournie, lancer serveur et client, rafale 4 20000 (STATS requetes=80005), comparer serveur et serveur_sans_mutex, expliquer sémaphore (4 places) et mutex.", "US-14", "fourni/US-14-serveur-tcp (à fusionner)", 1], [1, 3, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 4, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 5, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [1, 3, "T", "Planning du sprint 2", "Vérifier la répartition des stories du sprint 2 et les dépendances (US-06 avant US-11).", "", "", 0], [1, 4, "T", "Fiche d'expérience threads", "demo_threads : prédire, observer, noter le résultat ; lire la sortie de ThreadSanitizer (guide-threads-mutex-semaphore.md).", "", "", 0], [1, 5, "T", "Revue R2 (non notée)", "L'enseignante situe chaque binôme (niveaux 1 à 4) sur le code, Git et les tests.", "", "", 0], [1, 5, "T", "Doxygen : documentation générée sans avertissement", "Lancer doxygen, corriger les avertissements, vérifier le job de CI (guide-doxygen.md).", "", "", 0], [1, 5, "B1", "Rejouer CR-01 à CR-07 en Release", "Recette : jouer ces cas du cahier (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "fix/<sujet>", 0], [1, 5, "B2", "Rejouer CR-08 à CR-14 en Release", "Recette : jouer ces cas du cahier (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "fix/<sujet>", 0], [1, 5, "B3", "Rejouer CR-15 à CR-21 en Release", "Recette : jouer ces cas du cahier (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "fix/<sujet>", 0], [1, 5, "T", "Recette jouée en Release", "Jouer le cahier de recette (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "", 0], [1, 5, "T", "Rétrospective du sprint 2", "Commencer / arrêter / continuer, une action décidée ; vélocité 13 / 13.", "", "", 0], [1, 5, "T", "Page personnelle de soutenance", "Chaque étudiant prépare sa page : story, tests, un diagramme, une décision de conception, une difficulté.", "", "", 0], [1, 6, "B1", "Soutenance individuelle (10 min)", "Chaque étudiant du binôme présente sa page personnelle, en français, sans anglais ; la page commune du binôme reste disponible.", "", "", 0], [1, 6, "B2", "Soutenance individuelle (10 min)", "Chaque étudiant du binôme présente sa page personnelle, en français, sans anglais ; la page commune du binôme reste disponible.", "", "", 0], [1, 6, "B3", "Soutenance individuelle (10 min)", "Chaque étudiant du binôme présente sa page personnelle, en français, sans anglais ; la page commune du binôme reste disponible.", "", "", 0], [1, 6, "T", "Ordre de passage et élèves en attente", "Feuille de passage affichée ; les élèves en attente restent dans la salle.", "", "", 0], [1, 6, "T", "Tag et fin du projet", "Tag v1.0.0 sur main, dépôt propre, issues fermées.", "", "", 0], [2, 1, "T", "Lire l'extrait de journal et le cahier des charges", "Lire data/exemple.log (horodatage;ip;utilisateur;evenement;resultat), répondre aux questions de docs/02-analyse.md. L'enseignante répond en client.", "", "", 0], [2, 1, "T", "Backlog : estimer et ordonner avec le Product Owner", "14 stories, 26 points obligatoires. Critères d'acceptation mesurables, ordre des priorités (docs/04-backlog.md).", "", "", 0], [2, 1, "T", "Répartir les stories par niveau", "Une ou deux stories par binôme et par sprint, tableau de répartition rempli (guide-equipes-et-roles.md).", "", "", 0], [2, 1, "T", "Diagrammes de cadrage (collectifs)", "Cas d'utilisation, exigences, déploiement de la CI, blocs : version « à compléter », sur papier ou Visual Paradigm.", "", "", 0], [2, 1, "B1", "Créer le dépôt du groupe", "Depuis le modèle cyberlog2027-etudiant dans l'organisation LPROJET, nom cyberlog2027-g2 ; ajouter les binômes et l'enseignante ; tableau Kanban et issues.", "", "", 0], [2, 1, "B1", "Première story : branche et premier test", "Cloner, ouvrir le dossier dans Visual Studio, compiler, lancer tests_unitaires, créer la branche de US-01 et compléter un premier test « à trous ».", "US-01", "feature/us-01-charger-logs", 0], [2, 1, "B2", "Première story : branche et premier test", "Cloner, ouvrir le dossier dans Visual Studio, compiler, lancer tests_unitaires, créer la branche de US-02 et compléter un premier test « à trous ».", "US-02", "feature/us-02-lignes-invalides", 0], [2, 1, "B3", "Première story : branche et premier test", "Cloner, ouvrir le dossier dans Visual Studio, compiler, lancer tests_unitaires, créer la branche de US-03 et compléter un premier test « à trous ».", "US-03", "feature/us-03-force-brute", 0], [2, 1, "B4", "Première story : branche et premier test", "Cloner, ouvrir le dossier dans Visual Studio, compiler, lancer tests_unitaires, créer la branche de US-04 et compléter un premier test « à trous ».", "US-04", "feature/us-04-liste-noire", 0], [2, 2, "B1", "US-01 : Charger un fichier de logs", "Test d'abord, un commit par petite étape. Lire un flux ligne par ligne et construire un vecteur de LogEntry.", "US-01", "feature/us-01-charger-logs", 1], [2, 2, "B1", "Relire la PR de B4", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 2, "B2", "US-02 : Ignorer et compter les lignes invalides", "Test d'abord, un commit par petite étape. Rendre lireLigne strict : 5 champs, horodatage entièrement numérique, événement et résultat connus, IP non vide ; compter les rejets.", "US-02", "feature/us-02-lignes-invalides", 1], [2, 2, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 2, "B3", "US-03 : Détecter la force brute (version simple)", "Test d'abord, un commit par petite étape. 5 échecs LOGIN de la même IP dans une fenêtre de 60 s : une alerte ELEVEE par IP.", "US-03", "feature/us-03-force-brute", 1], [2, 2, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 2, "B4", "US-04 : Détecter une IP de la liste noire", "Test d'abord, un commit par petite étape. Un événement venant d'une IP de la liste noire : une alerte CRITIQUE par IP.", "US-04", "feature/us-04-liste-noire", 1], [2, 2, "B4", "US-10 : vérifier la CI et provoquer un test rouge", "La CI est fournie. Voir les coches Linux et Windows sur la première PR, casser un test sur une branche, lire le journal, corriger.", "US-10", "", 0], [2, 2, "B4", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 2, "T", "Revue R1 (non notée)", "L'enseignante situe chaque binôme (niveaux 1 à 4) et pose des questions orales.", "", "", 0], [2, 2, "T", "Rétrospective du sprint 1", "Commencer / arrêter / continuer, une action décidée (docs/08-retrospectives.md).", "", "", 0], [2, 3, "B1", "US-06 : Produire un rapport trié par gravité", "Test d'abord. Assembler les règles, trier les alertes (niveau décroissant, puis date), écrire le rapport (20 alertes détaillées au plus).", "US-06", "feature/us-06-rapport", 1], [2, 4, "B1", "Terminer le sprint 2 : fiche d'expérience et Doxygen", "Suivre l'expérience de US-13 (demo_threads), terminer la story de S3, documenter en Doxygen, mettre le diagramme du binôme à jour.", "", "", 0], [2, 5, "B1", "Dossier de conception : diagrammes du binôme", "Tous les diagrammes du binôme complétés, texte de description, intégrés à docs/03-conception.md.", "", "docs/b1-conception", 1], [2, 3, "B1", "Relire la PR de B4", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 4, "B1", "Relire la PR de B4", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 5, "B1", "Relire la PR de B4", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 3, "B2", "US-05 : Détecter les connexions hors horaires", "Test d'abord. Un LOGIN réussi dont l'heure UTC est < 7 ou >= 20 : une alerte MOYENNE par connexion.", "US-05", "feature/us-05-hors-horaires", 1], [2, 4, "B2", "Terminer le sprint 2 : fiche d'expérience et Doxygen", "Suivre l'expérience de US-13 (demo_threads), terminer la story de S3, documenter en Doxygen, mettre le diagramme du binôme à jour.", "", "", 0], [2, 5, "B2", "Dossier de conception : diagrammes du binôme", "Tous les diagrammes du binôme complétés, texte de description, intégrés à docs/03-conception.md.", "", "docs/b2-conception", 1], [2, 3, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 4, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 5, "B2", "Relire la PR de B1", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 3, "B3", "US-11 : intégrer et expliquer", "Fusionner la branche fournie, ajouter l'appel dans analyser, passer Integration.FichierExemple de 3 à 4 alertes, expliquer « rafale » et fenêtre.", "US-11", "fourni/US-11-succes-apres-echecs (à fusionner)", 1], [2, 4, "B3", "Terminer le sprint 2 : fiche d'expérience et Doxygen", "Suivre l'expérience de US-13 (demo_threads), terminer la story de S3, documenter en Doxygen, mettre le diagramme du binôme à jour.", "", "", 0], [2, 5, "B3", "Dossier de conception : diagrammes du binôme", "Tous les diagrammes du binôme complétés, texte de description, intégrés à docs/03-conception.md.", "", "docs/b3-conception", 1], [2, 3, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 4, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 5, "B3", "Relire la PR de B2", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 3, "B4", "Diagramme du binôme et Doxygen", "Compléter un diagramme lié à une story du sprint 1 et commenter en Doxygen le code public du binôme.", "", "docs/b4-s3", 0], [2, 4, "B4", "US-13 : observer threads, mutex et sémaphore", "Fusionner la branche fournie, lancer demo_threads, prédire puis observer (avec et sans mutex, parking à 2 places), lire ThreadSanitizer, expliquer.", "US-13", "fourni/US-13-threads-mutex-semaphore (à fusionner)", 1], [2, 5, "B4", "US-14 : exploiter le serveur TCP", "Fusionner la branche fournie, lancer serveur et client, rafale 4 20000 (STATS requetes=80005), comparer serveur et serveur_sans_mutex, expliquer sémaphore (4 places) et mutex.", "US-14", "fourni/US-14-serveur-tcp (à fusionner)", 1], [2, 3, "B4", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 4, "B4", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 5, "B4", "Relire la PR de B3", "Lire les tests, au moins 2 commentaires utiles, approuver quand la CI est verte.", "", "", 0], [2, 3, "T", "Planning du sprint 2", "Vérifier la répartition des stories du sprint 2 et les dépendances (US-06 avant US-11).", "", "", 0], [2, 4, "T", "Fiche d'expérience threads", "demo_threads : prédire, observer, noter le résultat ; lire la sortie de ThreadSanitizer (guide-threads-mutex-semaphore.md).", "", "", 0], [2, 5, "T", "Revue R2 (non notée)", "L'enseignante situe chaque binôme (niveaux 1 à 4) sur le code, Git et les tests.", "", "", 0], [2, 5, "T", "Doxygen : documentation générée sans avertissement", "Lancer doxygen, corriger les avertissements, vérifier le job de CI (guide-doxygen.md).", "", "", 0], [2, 5, "B1", "Rejouer CR-01 à CR-05 en Release", "Recette : jouer ces cas du cahier (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "fix/<sujet>", 0], [2, 5, "B2", "Rejouer CR-06 à CR-10 en Release", "Recette : jouer ces cas du cahier (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "fix/<sujet>", 0], [2, 5, "B3", "Rejouer CR-11 à CR-15 en Release", "Recette : jouer ces cas du cahier (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "fix/<sujet>", 0], [2, 5, "B4", "Rejouer CR-16 à CR-21 en Release", "Recette : jouer ces cas du cahier (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "fix/<sujet>", 0], [2, 5, "T", "Recette jouée en Release", "Jouer le cahier de recette (docs/06-cahier-recette.md), preuves à l'appui ; chaque KO devient une issue, un test, une correction.", "", "", 0], [2, 5, "T", "Rétrospective du sprint 2", "Commencer / arrêter / continuer, une action décidée ; vélocité 13 / 13.", "", "", 0], [2, 5, "T", "Page personnelle de soutenance", "Chaque étudiant prépare sa page : story, tests, un diagramme, une décision de conception, une difficulté.", "", "", 0], [2, 6, "B1", "Soutenance individuelle (10 min)", "Chaque étudiant du binôme présente sa page personnelle, en français, sans anglais ; la page commune du binôme reste disponible.", "", "", 0], [2, 6, "B2", "Soutenance individuelle (10 min)", "Chaque étudiant du binôme présente sa page personnelle, en français, sans anglais ; la page commune du binôme reste disponible.", "", "", 0], [2, 6, "B3", "Soutenance individuelle (10 min)", "Chaque étudiant du binôme présente sa page personnelle, en français, sans anglais ; la page commune du binôme reste disponible.", "", "", 0], [2, 6, "B4", "Soutenance individuelle (10 min)", "Chaque étudiant du binôme présente sa page personnelle, en français, sans anglais ; la page commune du binôme reste disponible.", "", "", 0], [2, 6, "T", "Ordre de passage et élèves en attente", "Feuille de passage affichée ; les élèves en attente restent dans la salle.", "", "", 0], [2, 6, "T", "Tag et fin du projet", "Tag v1.0.0 sur main, dépôt propre, issues fermées.", "", "", 0]];
+function build(g){
+  var out=[],cnt={};
+  function add(s,b,t,d,us,br,rv){
+    var k=g+'-'+s+'-'+b;cnt[k]=(cnt[k]||0)+1;
+    out.push({id:k+'-'+cnt[k],s:s,b:b,t:t,d:d,us:us||'',br:br||'',rv:rv?REL[g][b]:'',rl:''});
+  }
+  for(var s=1;s<=6;s++){
+    var sm=SMS[g][s-1];
+    if(sm!=='-'){
+      add(s,sm,'Scrum Master du jour','Anime le point de séance (fait, à faire, bloqué) pendant 10 minutes, tient le Kanban, mène les 20 dernières minutes et note le compte rendu dans docs/08-retrospectives.md (branche docs/retro-'+SEA[s-1].code.toLowerCase().replace(' ','')+').','','docs/retro-'+SEA[s-1].code.toLowerCase().replace(' ',''),0);
+      out[out.length-1].sm=1;
+    }
+  }
+  TPL.forEach(function(r){
+    if(r[0]!==g)return;
+    add(r[1],r[2],r[3],r[4],r[5],r[6],r[7]);
+  });
+  return out;
+}
+var CARDS={1:build(1),2:build(2)};
+var GFIX=2;var state={g:GFIX,v:'plan',s:0,b:'*'};
+var sts={};
+function load(){try{sts=JSON.parse(localStorage.getItem('cyberlog2027-kanban-g2')||'{}')||{};}catch(e){sts={};}}
+function save(){try{localStorage.setItem('cyberlog2027-kanban-g2',JSON.stringify(sts));}catch(e){}}
+function st(c){return sts[c.id]||0;}
+function esc(x){return String(x).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function $(id){return document.getElementById(id);}
+
+function visible(c){
+  if(state.s&&c.s!==state.s)return false;
+  if(state.b!=='*'&&c.b!==state.b&&c.b!=='T')return false;
+  return true;
+}
+function tagHtml(c){
+  var lab=c.b==='T'?'Tous':c.b;
+  return '<span class="tag t'+c.b+'">'+lab+'</span>'+(c.sm?' <span class="tag sm">SM</span>':'');
+}
+function meta(c){
+  var m='';
+  if(c.us)m+='<span class="us">'+esc(c.us)+'</span>';
+  if(c.br)m+='<span><code>'+esc(c.br)+'</code></span>';
+  if(c.rv)m+='<span>relu par '+esc(c.rv)+'</span>';
+  return m?'<div class="m">'+m+'</div>':'';
+}
+
+function renderPlan(){
+  var g=state.g,cards=CARDS[g];
+  var seas=SEA.filter(function(x){return !state.s||x.n===state.s;});
+  var rows=['T'].concat(BIN[g]).filter(function(b){return state.b==='*'||b===state.b||b==='T';});
+  var h='<div class="plan"><table style="--n:'+seas.length+'"><thead><tr><th class="rh" scope="col"></th>';
+  seas.forEach(function(x){
+    var sm=SMS[g][x.n-1];
+    h+='<th scope="col"><span class="sn">'+x.code+' · '+x.jour+(sm!=='-'?' · SM '+sm:'')+'</span><br>'+esc(x.nom)+'<small>'+esc(x.obj)+'</small></th>';
+  });
+  h+='</tr></thead><tbody>';
+  rows.forEach(function(b){
+    var lab=b==='T'?'Tous':b;
+    var sub=b==='T'?'les binômes ensemble':SUB[g+'-'+b];
+    h+='<tr><th class="rh" scope="row"><span class="tag t'+b+'">'+lab+'</span><small>'+esc(sub)+'</small></th>';
+    seas.forEach(function(x){
+      var cs=cards.filter(function(c){return c.s===x.n&&c.b===b;});
+      h+='<td>';
+      if(!cs.length)h+='<span class="empty">Pas de tâche</span>';
+      cs.forEach(function(c){
+        h+='<div class="pc b'+c.b+'"><div class="t"><span class="dot d'+st(c)+'" title="'+ST[st(c)]+'"></span><span>'+(c.sm?'<span class="tag sm">SM</span> ':'')+esc(c.t)+'</span></div><p>'+esc(c.d)+'</p>'+meta(c)+'</div>';
+      });
+      h+='</td>';
+    });
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  $('main').innerHTML=h;
+}
+
+function renderKan(){
+  var g=state.g,cs=CARDS[g].filter(visible);
+  var se=SEA[state.s-1];
+  var h='<div class="sh"><h2>Groupe '+g+' · '+se.code+' ('+se.jour+') : '+esc(se.nom)+'</h2><p>'+esc(se.obj)+(SMS[g][se.n-1]!=='-'?' Scrum Master : <span class="tag sm">'+SMS[g][se.n-1]+'</span>':'')+'</p></div><div class="kan">';
+  for(var i=0;i<4;i++){
+    var col=cs.filter(function(c){return st(c)===i;});
+    h+='<section class="col" data-st="'+i+'" aria-label="'+ST[i]+'"><h2><span class="dot d'+i+'"></span>'+ST[i]+'<span class="n">'+col.length+'</span></h2>';
+    if(!col.length)h+='<div class="vide">Aucune carte</div>';
+    col.forEach(function(c){
+      h+='<article class="card b'+c.b+'" draggable="true" data-id="'+c.id+'"><div class="h">'+tagHtml(c)+'<span class="sb">'+SEA[c.s-1].code+'</span></div><div class="t">'+esc(c.t)+'</div><p>'+esc(c.d)+'</p>'+meta(c)+
+         '<div class="mv"><button data-mv="-1" aria-label="Reculer la carte : '+esc(c.t)+'"'+(i===0?' disabled':'')+'>←</button><button data-mv="1" aria-label="Avancer la carte : '+esc(c.t)+'"'+(i===3?' disabled':'')+'>→</button></div></article>';
+    });
+    h+='</section>';
+  }
+  h+='</div><p class="note">Glissez une carte d’une colonne à l’autre, ou utilisez les flèches. L’état reste dans ce navigateur.</p>';
+  $('main').innerHTML=h;
+  wireKan();
+}
+
+function wireKan(){
+  var main=$('main');
+  Array.prototype.forEach.call(main.querySelectorAll('.card'),function(el){
+    el.addEventListener('dragstart',function(e){el.classList.add('drag');try{e.dataTransfer.setData('text/plain',el.getAttribute('data-id'));e.dataTransfer.effectAllowed='move';}catch(x){}});
+    el.addEventListener('dragend',function(){el.classList.remove('drag');});
+  });
+  Array.prototype.forEach.call(main.querySelectorAll('.col'),function(col){
+    col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over');});
+    col.addEventListener('dragleave',function(){col.classList.remove('over');});
+    col.addEventListener('drop',function(e){
+      e.preventDefault();col.classList.remove('over');
+      var id='';try{id=e.dataTransfer.getData('text/plain');}catch(x){}
+      if(id){sts[id]=parseInt(col.getAttribute('data-st'),10);save();render();}
+    });
+  });
+  Array.prototype.forEach.call(main.querySelectorAll('[data-mv]'),function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.closest('.card').getAttribute('data-id');
+      var c=CARDS[state.g].filter(function(x){return x.id===id;})[0];
+      var n=Math.max(0,Math.min(3,st(c)+parseInt(btn.getAttribute('data-mv'),10)));
+      sts[id]=n;save();render();
+    });
+  });
+}
+
+function renderChips(){
+  var s='<span class="lab">Séance</span>';
+  if(state.v==='plan')s+='<button class="chip" data-s="0" aria-pressed="'+(state.s===0)+'">Toutes</button>';
+  for(var i=1;i<=6;i++){
+    var lab=SEA[i-1].code;
+    if(state.v==='kan'){var cc=CARDS[state.g].filter(function(c){return c.s===i;});var f=cc.filter(function(c){return st(c)===3;}).length;lab+=' · '+f+'/'+cc.length;}
+    s+='<button class="chip" data-s="'+i+'" aria-pressed="'+(state.s===i)+'">'+lab+'</button>';
+  }
+  $('chS').innerHTML=s;
+  var b='<span class="lab">Binôme</span><button class="chip" data-b="*" aria-pressed="'+(state.b==='*')+'">Tous</button>';
+  BIN[state.g].forEach(function(x){b+='<button class="chip" data-b="'+x+'" aria-pressed="'+(state.b===x)+'">'+x+'</button>';});
+  $('chB').innerHTML=b;
+  Array.prototype.forEach.call($('chS').querySelectorAll('.chip'),function(e){e.onclick=function(){state.s=parseInt(e.getAttribute('data-s'),10);render();};});
+  Array.prototype.forEach.call($('chB').querySelectorAll('.chip'),function(e){e.onclick=function(){state.b=e.getAttribute('data-b');render();};});
+}
+
+function renderProg(){
+  var cs=CARDS[state.g].filter(function(c){return state.v==='plan'||c.s===state.s;}),n=[0,0,0,0];
+  cs.forEach(function(c){n[st(c)]++;});
+  var tot=cs.length,h='';
+  for(var i=3;i>=0;i--){h+='<i class="d'+i+'" style="width:'+(100*n[i]/tot)+'%"></i>';}
+  $('bar').innerHTML='';
+  $('bar').innerHTML=n[3]||n[2]||n[1]?h:'';
+  $('barTxt').textContent=n[3]+' fini · '+n[2]+' en relecture · '+n[1]+' en cours · '+n[0]+' à faire, sur '+tot+' cartes'+(state.v==='kan'?' (séance '+state.s+')':'');
+}
+
+function renderLegend(){
+  var h='';
+  for(var i=0;i<4;i++)h+='<span><span class="dot d'+i+'"></span>'+ST[i]+'</span>';
+  h+='<span><span class="tag sm">SM</span> Scrum Master du jour</span>';
+  h+='<span><span class="tag tB1">B1</span><span class="tag tB2">B2</span><span class="tag tB3">B3</span>'+(state.g===2?'<span class="tag tB4">B4</span>':'')+'</span>';
+  $('legend').innerHTML=h;
+}
+
+function render(){
+  if(state.g===1&&state.b==='B4')state.b='*';
+  if(state.v==='kan'&&!state.s)state.s=1;
+  $('g1').setAttribute('aria-pressed',state.g===1);
+  $('g2').setAttribute('aria-pressed',state.g===2);
+  $('vPlan').setAttribute('aria-pressed',state.v==='plan');
+  $('vKan').setAttribute('aria-pressed',state.v==='kan');
+  renderChips();renderLegend();renderProg();
+  if(state.v==='plan')renderPlan();else renderKan();
+  var hs='g'+state.g+'-'+(state.v==='plan'?'planning':'s'+state.s);
+  try{if(location.hash!=='#'+hs)history.replaceState(null,'','#'+hs);}catch(e){}
+}
+
+$('vPlan').onclick=function(){state.v='plan';render();};
+$('vKan').onclick=function(){state.v='kan';if(!state.s)state.s=1;render();};
+$('vPlan').addEventListener('click',function(){});
+$('reset').onclick=function(){CARDS[state.g].forEach(function(c){delete sts[c.id];});save();render();};
+
+function fromHash(){
+  var m=/^#g([12])-(planning|s([1-6]))$/.exec(location.hash||'');
+  if(m){if(m[2]==='planning'){state.v='plan';}else{state.v='kan';state.s=parseInt(m[3],10);}}
+}
+window.addEventListener('hashchange',function(){fromHash();render();});
+load();fromHash();render();
+})();
+</script>
+</body>
+</html>
