@@ -3,7 +3,7 @@
 Dépôt **public** du mini-projet Cyber CyberLog (BTS CIEL option IR, 6 séances de 2 h : S1, S2, S3, S3 bis, S4, S5 = soutenances, 2 sprints, travail en binômes).
 
 - Page d'accueil : [index.html](index.html) (avec GitHub Pages : https://lprojet.github.io/cyberlog2027-ressources/).
-- Pages : [tout](tout.html) · [pour tous](tous.html) · [groupe 1](g1.html) · [groupe 2](g2.html) · [séances](seances.html) · [imprimer](imprimer.html) · [kanban](09-kanban/index.html).
+- Pages : [tout](tout.html) · [pour tous](tous.html) · [groupe 1](g1.html) · [groupe 2](g2.html) · [séances](seances.html) · [présentations](presentations.html) · [imprimer](imprimer.html) · [kanban](09-kanban/index.html).
 - Liste des dépôts : [LIENS.md](LIENS.md).
 - Index par mot-clé (séance, type, sujet) : [INDEX-PAR-MOTS-CLES.md](INDEX-PAR-MOTS-CLES.md).
 
@@ -95,7 +95,7 @@ C++ débutant, Git, intégration continue, threads, serveur, Doxygen, sockets.
 - **Guide détaillé : l'intégration continue (CI) avec GitHub Actions** : [PDF](04-cours/guide-integration-continue.pdf) · [Word](04-cours/guide-integration-continue.docx) · [Markdown](04-cours/guide-integration-continue.md). GitHub Actions : lire les deux coches, comprendre un échec.
 - **Guide : threads, mutex et sémaphore dans CyberLog (US-13, séance S3 bis du 22/01)** : [PDF](04-cours/guide-threads-mutex-semaphore.pdf) · [Word](04-cours/guide-threads-mutex-semaphore.docx) · [Markdown](04-cours/guide-threads-mutex-semaphore.md). Threads, mutex, sémaphore dans CyberLog (US-13, S3 bis) : fiches d'expérience.
 - **Guide : le serveur de collecte (US-14, séance S4 du 26/01)** : [PDF](04-cours/guide-serveur-tcp.pdf) · [Word](04-cours/guide-serveur-tcp.docx) · [Markdown](04-cours/guide-serveur-tcp.md). Le serveur de collecte (US-14, S4) : protocole, client, rafale.
-- **Guide : documenter le code avec Doxygen (à lire avant le 13/01)** : [PDF](04-cours/guide-doxygen.pdf) · [Word](04-cours/guide-doxygen.docx) · [Markdown](04-cours/guide-doxygen.md). Documenter le code public en Doxygen, générer la documentation.
+- **Guide : documenter le code avec Doxygen (mini-leçon en S1, le 8/01)** : [PDF](04-cours/guide-doxygen.pdf) · [Word](04-cours/guide-doxygen.docx) · [Markdown](04-cours/guide-doxygen.md). Documenter le code public en Doxygen, générer la documentation.
 - **Guide : modéliser CyberLog (UML et SysML), sur papier ou avec Visual Paradigm** : [PDF](04-cours/guide-visual-paradigm.pdf) · [Word](04-cours/guide-visual-paradigm.docx) · [Markdown](04-cours/guide-visual-paradigm.md). Diagrammes UML et SysML (facultatif : papier ou Visual Paradigm).
 - **Cours de C++ pour débutant, pas à pas (avec le projet CyberLog)** : [PDF](04-cours/cours-cpp-debutant.pdf) · [Word](04-cours/cours-cpp-debutant.docx) · [Markdown](04-cours/cours-cpp-debutant.md). Cours de C++ pour débutant, pas à pas (environ 3 h de lecture).
 - **Présentation du cours** : [PDF](04-cours/cours-sockets-complet.pdf) · [Word](04-cours/cours-sockets-complet.docx) · [Markdown](04-cours/cours-sockets-complet.md). Cours complet : réseau, sockets, TCP et UDP, serveurs à plusieurs clients, erreurs, sécurité.
@@ -106,6 +106,24 @@ C++ débutant, Git, intégration continue, threads, serveur, Doxygen, sockets.
 - **Mémo illustré : Git et GitHub dans le mini-projet Cyber** : [PDF](04-cours/2027-12-memo-git-illustre-etudiant.pdf) · [Word](04-cours/2027-12-memo-git-illustre-etudiant.docx) · [Markdown](04-cours/2027-12-memo-git-illustre-etudiant.md). Mémo illustré : vie d'un logiciel, versionner, les 4 zones, branches, pull request et conflit, Scrum, avec des schémas du projet.
 - **Séance bonus Docker : mettre le serveur CyberLog dans un conteneur** : [PDF](04-cours/2027-14-seance-docker-guide-etudiant.pdf) · [Word](04-cours/2027-14-seance-docker-guide-etudiant.docx) · [Markdown](04-cours/2027-14-seance-docker-guide-etudiant.md). Séance bonus Docker du 5 février 2027 : guide pas à pas en autonomie, du corrigé fourni au serveur dans un conteneur.
 - **Mémo CMake pour les étudiants** : [PDF](04-cours/2027-10-memo-cmake-etudiant.pdf) · [Word](04-cours/2027-10-memo-cmake-etudiant.docx) · [Markdown](04-cours/2027-10-memo-cmake-etudiant.md). Mémo CMake : configurer, compiler, tester, ajouter un fichier, dépanner.
+- **Utiliser Code::Blocks pour CyberLog (à la place de Visual Studio)** : [Markdown](04-cours/fiche-codeblocks-cyberlog.md) · [Word](04-cours/fiche-codeblocks-cyberlog.docx) · [PDF](04-cours/fiche-codeblocks-cyberlog.pdf). Installer, ouvrir le projet CMake, compiler, lancer les tests, déboguer, ce qu'il ne faut pas ajouter dans Git.
+- **ThreadSanitizer : lire une alerte de data race (S3 bis)** : [Markdown](04-cours/fiche-threadsanitizer-etudiant.md) · [Word](04-cours/fiche-threadsanitizer-etudiant.docx) · [PDF](04-cours/fiche-threadsanitizer-etudiant.pdf). Sortie préparée à lire sans réseau (option A) et commandes sous Linux ou WSL (option B).
+- **Sortie ThreadSanitizer de demo_threads (texte)** : [Texte](04-cours/sortie-tsan-demo_threads.txt). La sortie réelle de ThreadSanitizer sur demo_threads, à ouvrir hors connexion.
+- **Mercredi 6/01 : Scrum, récapitulatif (diapositives)** : [PDF](04-cours/mercredi-0601-scrum-diapos.pdf). Rôles, événements, artefacts, Kanban : diapositives du mercredi 6 janvier.
+- **Mercredi 6/01 : Scrum, fiche étudiante** : [PDF](04-cours/mercredi-0601-scrum-fiche-eleve.pdf). Fiche à compléter pendant le récapitulatif Scrum.
+- **Mercredi 6/01 : quiz Scrum** : [Page web](04-cours/mercredi-0601-scrum-quiz.html). Quiz interactif, à ouvrir dans le navigateur, sans connexion.
+- **Mercredi 13/01 : programmation concurrente (diapositives)** : [PDF](04-cours/mercredi-1301-concurrence-diapos.pdf). Diapositives du mercredi 13 janvier : processus, threads, courses critiques, verrous.
+- **Mercredi 13/01 : programmation concurrente, fiche étudiante** : [PDF](04-cours/mercredi-1301-concurrence-fiche-eleve.pdf). Fiche à compléter pendant la séance.
+- **Mercredi 13/01 : quiz programmation concurrente** : [Page web](04-cours/mercredi-1301-concurrence-quiz.html). Quiz interactif, à ouvrir dans le navigateur, sans connexion.
+- **Mercredi 20/01 : API REST, JWT et sécurité (diapositives)** : [PDF](04-cours/mercredi-2001-api-rest-jwt-diapos.pdf). Diapositives du mercredi 20 janvier : API REST, JWT, OWASP.
+- **Mercredi 20/01 : API REST et JWT, fiche étudiante** : [Markdown](04-cours/mercredi-2001-api-rest-jwt-fiche-eleve.md) · [Word](04-cours/mercredi-2001-api-rest-jwt-fiche-eleve.docx) · [PDF](04-cours/mercredi-2001-api-rest-jwt-fiche-eleve.pdf). Fiche avec les commandes à copier (hors connexion : exemple de JWT fourni).
+- **Mercredi 20/01 : quiz API REST, JWT, OWASP** : [Page web](04-cours/mercredi-2001-api-rest-jwt-quiz.html). Quiz interactif, à ouvrir dans le navigateur, sans connexion.
+- **Mercredi 27/01 : Docker (diapositives)** : [PDF](04-cours/mercredi-2701-docker-diapos.pdf). Diapositives du mercredi 27 janvier : image, conteneur, Dockerfile, en lecture.
+- **Mercredi 27/01 : Docker, fiche étudiante** : [Markdown](04-cours/mercredi-2701-docker-fiche-eleve.md) · [Word](04-cours/mercredi-2701-docker-fiche-eleve.docx) · [PDF](04-cours/mercredi-2701-docker-fiche-eleve.pdf). Fiche avec les commandes à copier (lecture, sans installation).
+- **Mercredi 27/01 : quiz Docker** : [Page web](04-cours/mercredi-2701-docker-quiz.html). Quiz interactif, à ouvrir dans le navigateur, sans connexion.
+- **Mercredi 3/02 : IA agentique et n8n (diapositives)** : [PDF](04-cours/mercredi-0302-ia-n8n-diapos.pdf). Diapositives du mercredi 3 février : IA agentique, automatisation avec n8n.
+- **Mercredi 3/02 : IA agentique et n8n, fiche étudiante** : [Markdown](04-cours/mercredi-0302-ia-n8n-fiche-eleve.md) · [Word](04-cours/mercredi-0302-ia-n8n-fiche-eleve.docx) · [PDF](04-cours/mercredi-0302-ia-n8n-fiche-eleve.pdf). Fiche avec les commandes à copier pour essayer n8n chez soi.
+- **Mercredi 3/02 : quiz IA agentique et n8n** : [Page web](04-cours/mercredi-0302-ia-n8n-quiz.html). Quiz interactif, à ouvrir dans le navigateur, sans connexion.
 
 ## Documents du projet (version étudiante)
 
@@ -142,9 +160,9 @@ Page personnelle, fiche d'exploitation, grilles et feuilles de passage.
 
 Page de garde avec le nombre d'exemplaires, puis les documents de la séance.
 
-- **S1 : à imprimer, version étudiants** : [PDF](10-imprimer/seance-s1-etudiants.pdf). Page de garde avec le nombre d'exemplaires, puis 4 document(s).
+- **S1 : à imprimer, version étudiants** : [PDF](10-imprimer/seance-s1-etudiants.pdf). Page de garde avec le nombre d'exemplaires, puis 5 document(s).
 - **S2 : à imprimer, version étudiants** : [PDF](10-imprimer/seance-s2-etudiants.pdf). Page de garde avec le nombre d'exemplaires, puis 1 document(s).
-- **S3 bis : à imprimer, version étudiants** : [PDF](10-imprimer/seance-s3bis-etudiants.pdf). Page de garde avec le nombre d'exemplaires, puis 1 document(s).
+- **S3 bis : à imprimer, version étudiants** : [PDF](10-imprimer/seance-s3bis-etudiants.pdf). Page de garde avec le nombre d'exemplaires, puis 2 document(s).
 - **S4 : à imprimer, version étudiants** : [PDF](10-imprimer/seance-s4-etudiants.pdf). Page de garde avec le nombre d'exemplaires, puis 3 document(s).
 - **S5 : à imprimer, version étudiants** : [PDF](10-imprimer/seance-s5-etudiants.pdf). Page de garde avec le nombre d'exemplaires, puis 1 document(s).
 

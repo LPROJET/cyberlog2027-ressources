@@ -1,6 +1,6 @@
 # Cours – Thread, mutex, sémaphore en C++17
 
-Support de cours du mini-projet SafeLog – BTS CIEL
+Support de cours du mini-projet Cyber – BTS CIEL
 
 *Compilation : `g++ -std=c++17 -pthread fichier.cpp` ou Visual Studio (C++17, `/std:c++17`).*
 
@@ -284,7 +284,7 @@ auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
               std::chrono::steady_clock::now() - t0).count();
 ```
 
-Résultats de référence obtenus avec `safelog 3 N 300 8 200` (3 producteurs, 300 événements chacun, 200 µs de traitement par événement) :
+Résultats de référence obtenus avec un programme de démonstration (3 producteurs, 300 événements chacun, 200 µs de traitement par événement ; vos mesures varieront selon la machine) :
 
 | Consommateurs | Durée (ordre de grandeur) |
 | --- | --- |
@@ -314,5 +314,5 @@ L'accélération n'est jamais parfaitement linéaire : le mutex, les sémaphores
 6. Pourquoi `wait` utilise-t-il un prédicat ?
 7. Mutex ou sémaphore : lequel utiliser pour limiter à 5 le nombre de connexions simultanées à un serveur ? Pourquoi ?
 8. Dans `push()`, que se passerait-il si on prenait le mutex avant `freeSlots_.acquire()` ?
-9. À quoi sert l'événement `Stop` dans SafeLog ?
+9. À quoi sert l'événement `Stop` dans un programme producteurs/consommateurs ?
 10. Pourquoi 4 consommateurs ne sont-ils pas exactement 4 fois plus rapides qu'un seul ?

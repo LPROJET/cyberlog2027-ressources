@@ -180,7 +180,25 @@ Chaque document est classé par séance, groupe, binôme, type et sujet. Sur les
 - [Cours : les sockets en C++](04-cours/cours-sockets-resume.pdf)
 - [Cours de C++ pour débutant, pas à pas (avec le projet CyberLog)](04-cours/cours-cpp-debutant.pdf)
 - [Cours – Thread, mutex, sémaphore en C++17](04-cours/cours-thread-mutex-semaphore.pdf)
+- [Mercredi 13/01 : programmation concurrente (diapositives)](04-cours/mercredi-1301-concurrence-diapos.pdf)
+- [Mercredi 13/01 : programmation concurrente, fiche étudiante](04-cours/mercredi-1301-concurrence-fiche-eleve.pdf)
+- [Mercredi 13/01 : quiz programmation concurrente](04-cours/mercredi-1301-concurrence-quiz.html)
+- [Mercredi 20/01 : API REST et JWT, fiche étudiante](04-cours/mercredi-2001-api-rest-jwt-fiche-eleve.pdf)
+- [Mercredi 20/01 : API REST, JWT et sécurité (diapositives)](04-cours/mercredi-2001-api-rest-jwt-diapos.pdf)
+- [Mercredi 20/01 : quiz API REST, JWT, OWASP](04-cours/mercredi-2001-api-rest-jwt-quiz.html)
+- [Mercredi 27/01 : Docker (diapositives)](04-cours/mercredi-2701-docker-diapos.pdf)
+- [Mercredi 27/01 : Docker, fiche étudiante](04-cours/mercredi-2701-docker-fiche-eleve.pdf)
+- [Mercredi 27/01 : quiz Docker](04-cours/mercredi-2701-docker-quiz.html)
+- [Mercredi 3/02 : IA agentique et n8n (diapositives)](04-cours/mercredi-0302-ia-n8n-diapos.pdf)
+- [Mercredi 3/02 : IA agentique et n8n, fiche étudiante](04-cours/mercredi-0302-ia-n8n-fiche-eleve.pdf)
+- [Mercredi 3/02 : quiz IA agentique et n8n](04-cours/mercredi-0302-ia-n8n-quiz.html)
+- [Mercredi 6/01 : quiz Scrum](04-cours/mercredi-0601-scrum-quiz.html)
+- [Mercredi 6/01 : Scrum, fiche étudiante](04-cours/mercredi-0601-scrum-fiche-eleve.pdf)
+- [Mercredi 6/01 : Scrum, récapitulatif (diapositives)](04-cours/mercredi-0601-scrum-diapos.pdf)
 - [Présentation du cours](04-cours/cours-sockets-complet.pdf)
+- [Sortie ThreadSanitizer de demo_threads (texte)](04-cours/sortie-tsan-demo_threads.txt)
+- [ThreadSanitizer : lire une alerte de data race (S3 bis)](04-cours/fiche-threadsanitizer-etudiant.pdf)
+- [Utiliser Code::Blocks pour CyberLog (à la place de Visual Studio)](04-cours/fiche-codeblocks-cyberlog.pdf)
 
 ### fiche
 
@@ -194,7 +212,7 @@ Chaque document est classé par séance, groupe, binôme, type et sujet. Sur les
 ### guide
 
 - [Guide : branches, TODO et code fourni](04-cours/guide-branches-et-todo.pdf)
-- [Guide : documenter le code avec Doxygen (à lire avant le 13/01)](04-cours/guide-doxygen.pdf)
+- [Guide : documenter le code avec Doxygen (mini-leçon en S1, le 8/01)](04-cours/guide-doxygen.pdf)
 - [Guide : groupes, binômes, rôles](04-cours/guide-equipes-et-roles.pdf)
 - [Guide : le serveur de collecte (US-14, séance S4 du 26/01)](04-cours/guide-serveur-tcp.pdf)
 - [Guide : modéliser CyberLog (UML et SysML), sur papier ou avec Visual Paradigm](04-cours/guide-visual-paradigm.pdf)
@@ -329,11 +347,14 @@ Chaque document est classé par séance, groupe, binôme, type et sujet. Sur les
 
 ### Docker
 
+- [Mercredi 27/01 : Docker (diapositives)](04-cours/mercredi-2701-docker-diapos.pdf)
+- [Mercredi 27/01 : Docker, fiche étudiante](04-cours/mercredi-2701-docker-fiche-eleve.pdf)
+- [Mercredi 27/01 : quiz Docker](04-cours/mercredi-2701-docker-quiz.html)
 - [Séance bonus Docker : mettre le serveur CyberLog dans un conteneur](04-cours/2027-14-seance-docker-guide-etudiant.pdf)
 
 ### Doxygen
 
-- [Guide : documenter le code avec Doxygen (à lire avant le 13/01)](04-cours/guide-doxygen.pdf)
+- [Guide : documenter le code avec Doxygen (mini-leçon en S1, le 8/01)](04-cours/guide-doxygen.pdf)
 
 ### détection
 
@@ -407,6 +428,9 @@ Chaque document est classé par séance, groupe, binôme, type et sujet. Sur les
 - [08 - Rétrospectives et vélocité](05-projet/08-retrospectives.pdf)
 - [Grille de rétrospective de sprint (1 par groupe)](10-imprimer/2027-imprimer-05-grille-retrospective.pdf)
 - [Guide des séances (version étudiante) : 6 séances de 2 h, 2 sprints](04-cours/guide-seances-etudiant.pdf)
+- [Mercredi 6/01 : quiz Scrum](04-cours/mercredi-0601-scrum-quiz.html)
+- [Mercredi 6/01 : Scrum, fiche étudiante](04-cours/mercredi-0601-scrum-fiche-eleve.pdf)
+- [Mercredi 6/01 : Scrum, récapitulatif (diapositives)](04-cours/mercredi-0601-scrum-diapos.pdf)
 - [Présentation du mini-projet Cyber et planning](05-projet/00-presentation-et-planning.pdf)
 - [Rotation du Scrum Master (1 par groupe)](10-imprimer/2027-imprimer-02-rotation-scrum-master.pdf)
 - [Récapitulatif des livrables par séance (étudiants)](05-projet/recapitulatif-livrables-par-seance.pdf)
@@ -438,12 +462,15 @@ Chaque document est classé par séance, groupe, binôme, type et sujet. Sur les
 - [Cours – Thread, mutex, sémaphore en C++17](04-cours/cours-thread-mutex-semaphore.pdf)
 - [Guide : threads, mutex et sémaphore dans CyberLog (US-13, séance S3 bis du 22/01)](04-cours/guide-threads-mutex-semaphore.pdf)
 - [QCM de révision : sockets, threads, mutex, sémaphores](04-cours/qcm-sockets-threads.html)
+- [Sortie ThreadSanitizer de demo_threads (texte)](04-cours/sortie-tsan-demo_threads.txt)
+- [ThreadSanitizer : lire une alerte de data race (S3 bis)](04-cours/fiche-threadsanitizer-etudiant.pdf)
 - [US-13 : Observer threads, mutex et sémaphore](03-fiches-stories/US-13.pdf)
 - [US-13 : Threads, mutex et sémaphore (guide pas à pas « si bloqué »)](si-bloque/US-13.pdf)
 
 ### Visual Studio
 
 - [Guide : Visual Studio 2022 avec un projet CMake](04-cours/guide-visual-studio.pdf)
+- [Utiliser Code::Blocks pour CyberLog (à la place de Visual Studio)](04-cours/fiche-codeblocks-cyberlog.pdf)
 
 ### équipe
 

@@ -1,4 +1,4 @@
-# Guide : documenter le code avec Doxygen (à lire avant le 13/01)
+# Guide : documenter le code avec Doxygen (mini-leçon en S1, le 8/01)
 
 **Doxygen** lit les commentaires `/** ... */` placés avant les fonctions et génère un site HTML.
 

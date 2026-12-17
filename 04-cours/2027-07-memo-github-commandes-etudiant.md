@@ -12,7 +12,7 @@ git config --global user.email "prenom.nom@exemple.fr"
 git config --global core.autocrlf true
 ```
 
-Un seul membre du groupe crée le dépôt sur GitHub : page du modèle `cyberlog2027-etudiant` → **Use this template → Create a new repository** → propriétaire **LPROJET**, nom `cyberlog2027-g1`, case **Include all branches** cochée → *Settings → Collaborators* : ajouter les membres du groupe et l'enseignante.
+Le dépôt de votre groupe (`cyberlog2027-g1` ou `cyberlog2027-g2`) est **créé par l'enseignante** avant le 5/01, avec toutes les branches (`fourni/`, `bonus/`, `depart-seance-…`). Vous recevez une **invitation GitHub par e-mail** : acceptez-la, puis clonez le dépôt. Personne ne recrée le dépôt.
 
 **Chacun** clone (une seule fois) :
 

@@ -49,7 +49,7 @@ Le cours est **indépendant de tout langage de programmation** : on y comprend l
 <tbody>
 <tr class="odd">
 <td><p><strong>Conventions de ce document</strong></p>
-<p>Les encadrés <strong>verts</strong> donnent des exemples de la vie quotidienne, les <strong>jaunes</strong> résument l'essentiel à retenir, les <strong>orange</strong> signalent un piège, les <strong>bleus</strong> apportent un complément.</p>
+<p>Les encadrés <strong>verts</strong> donnent des exemples de la vie courante, les <strong>jaunes</strong> résument l'essentiel à retenir, les <strong>orange</strong> signalent un piège, les <strong>bleus</strong> apportent un complément.</p>
 <p>Les termes techniques apparaissent en <strong>gras</strong> à leur première définition et sont repris dans le <strong>glossaire</strong> en fin de document.</p></td>
 </tr>
 </tbody>
@@ -101,7 +101,7 @@ Dans le modèle **client-serveur**, les rôles sont séparés : le **serveur** a
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : le restaurant</strong></p>
+<td><p><strong>Exemple de la vie courante : le restaurant</strong></p>
 <p>Le <strong>serveur</strong> (le programme) est le restaurant : il est ouvert à une adresse précise et attend des clients. Les <strong>clients</strong> arrivent, passent commande, reçoivent leur plat, puis repartent. Le restaurant ne vient jamais chercher les clients chez eux.</p>
 <p>En pair à pair, ce serait un repas où chaque invité cuisine pour les autres et se sert chez les autres : le BitTorrent et certains appels vidéo fonctionnent ainsi.</p></td>
 </tr>
@@ -138,7 +138,7 @@ Pour se comprendre, deux programmes doivent suivre les mêmes règles : qui parl
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : le coup de téléphone</strong></p>
+<td><p><strong>Exemple de la vie courante : le coup de téléphone</strong></p>
 <p>Au téléphone, on dit « Allô ? », l'autre répond « Oui, bonjour », on explique pourquoi on appelle, puis on termine par « Au revoir ». Personne ne l'a écrit, mais tout le monde suit le même protocole. Si l'un parle français et l'autre japonais, la communication échoue, même si la ligne est parfaite.</p></td>
 </tr>
 </tbody>
@@ -170,7 +170,7 @@ Envoyer un message d'un ordinateur à un autre est un problème complexe : il fa
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : envoyer un colis</strong></p>
+<td><p><strong>Exemple de la vie courante : envoyer un colis</strong></p>
 <p>Vous emballez un cadeau (votre travail), la poste le trie et le route (son travail), les camions le transportent (leur travail). Vous ne savez pas quelle route prend le camion, et le chauffeur ne sait pas ce qu'il y a dans le colis. Chacun fait sa part.</p></td>
 </tr>
 </tbody>
@@ -227,7 +227,7 @@ Quand un message descend les couches, chaque couche **ajoute sa propre enveloppe
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : la lettre dans l'enveloppe</strong></p>
+<td><p><strong>Exemple de la vie courante : la lettre dans l'enveloppe</strong></p>
 <p>Une lettre (le message) est glissée dans une enveloppe qui porte le numéro de l'appartement (le port), elle-même placée dans un sac postal qui porte l'adresse de l'immeuble (l'adresse IP), lui-même chargé dans un camion avec son propre bordereau (la trame).</p></td>
 </tr>
 </tbody>
@@ -329,7 +329,7 @@ Les humains retiennent des noms (www.exemple.fr), les machines utilisent des adr
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : le téléphone</strong></p>
+<td><p><strong>Exemple de la vie courante : le téléphone</strong></p>
 <p>Pour téléphoner, il faut un <strong>combiné</strong> (le socket), un <strong>numéro</strong> (adresse IP + port) et quelqu'un qui décroche à l'autre bout. On compose, la ligne s'ouvre, on parle, on raccroche. Le combiné ne sait pas comment les signaux voyagent : c'est l'affaire de l'opérateur (le réseau).</p></td>
 </tr>
 </tbody>
@@ -454,7 +454,7 @@ Avant d'échanger des données, le client et le serveur s'accordent en trois mes
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : l'appel téléphonique</strong></p>
+<td><p><strong>Exemple de la vie courante : l'appel téléphonique</strong></p>
 <p>— « Allô, c'est Anna ? » (SYN) — « Oui, c'est Anna, et c'est bien toi, Marc ? » (SYN + ACK) — « Oui, c'est Marc. » (ACK). Après ce triple échange, la vraie conversation peut commencer.</p></td>
 </tr>
 </tbody>
@@ -478,7 +478,7 @@ Un émetteur rapide peut submerger un récepteur lent. Le récepteur annonce don
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : le verre d'eau</strong></p>
+<td><p><strong>Exemple de la vie courante : le verre d'eau</strong></p>
 <p>Vous remplissez un verre avec une carafe. Si vous versez trop vite, ça déborde ; il faut ajuster au rythme de celui qui boit. La fenêtre TCP, c'est la place qu'il reste dans le verre.</p></td>
 </tr>
 </tbody>
@@ -494,7 +494,7 @@ Le réseau lui-même peut être saturé. TCP commence doucement, **accélère ta
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : l'autoroute</strong></p>
+<td><p><strong>Exemple de la vie courante : l'autoroute</strong></p>
 <p>Quand le trafic devient dense, chacun lève le pied : le flux global reste fluide. Si tout le monde accélérait pour doubler, l'embouteillage serait pire pour tous.</p></td>
 </tr>
 </tbody>
@@ -577,7 +577,7 @@ Si une application utilise UDP mais veut un minimum de fiabilité, c'est à elle
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : la visioconférence</strong></p>
+<td><p><strong>Exemple de la vie courante : la visioconférence</strong></p>
 <p>Si une image arrive avec 200 ms de retard, elle est inutile : la conversation a déjà continué. Mieux vaut l'oublier et afficher la suivante. Redemander l'image perdue, comme le ferait TCP, rendrait l'appel saccadé.</p></td>
 </tr>
 </tbody>
@@ -644,7 +644,7 @@ Quel que soit le langage, un échange par sockets suit toujours les **mêmes ét
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : l'accueil d'un hôtel</strong></p>
+<td><p><strong>Exemple de la vie courante : l'accueil d'un hôtel</strong></p>
 <p>La réception (socket d'écoute) accueille chaque nouvel arrivant puis le confie à un employé (socket de service) qui s'occupe de lui. La réception redevient disponible pour le client suivant.</p></td>
 </tr>
 </tbody>
@@ -689,7 +689,7 @@ C'est la source d'erreurs la plus fréquente chez les débutants. TCP garantit q
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : le tuyau d'arrosage</strong></p>
+<td><p><strong>Exemple de la vie courante : le tuyau d'arrosage</strong></p>
 <p>Vous versez trois seaux d'eau dans un tuyau. À l'autre bout, l'eau sort en continu : on ne peut plus dire où finissait le premier seau et où commençait le deuxième. Si l'on veut séparer les messages, il faut convenir d'un repère.</p></td>
 </tr>
 </tbody>
@@ -799,7 +799,7 @@ Le serveur traite complètement un client avant de passer au suivant. **Simple**
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : un restaurant avec un serveur par table</strong></p>
+<td><p><strong>Exemple de la vie courante : un restaurant avec un serveur par table</strong></p>
 <p>Chaque table a son propre serveur, qui lui consacre toute son attention. C'est agréable pour le client, mais il faut beaucoup de personnel si la salle est pleine.</p></td>
 </tr>
 </tbody>
@@ -823,7 +823,7 @@ Un seul thread demande au système : « **Parmi tous mes sockets, lesquels ont q
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : le serveur qui fait le tour des tables</strong></p>
+<td><p><strong>Exemple de la vie courante : le serveur qui fait le tour des tables</strong></p>
 <p>Un seul serveur surveille toute la salle et ne s'approche d'une table que lorsqu'un client lève la main. Comme les clients passent l'essentiel du temps à lire la carte ou à manger, un seul serveur suffit pour beaucoup de tables.</p></td>
 </tr>
 </tbody>
@@ -901,7 +901,7 @@ Par défaut, les opérations sur un socket sont **bloquantes** : lire quand aucu
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : attendre un appel important</strong></p>
+<td><p><strong>Exemple de la vie courante : attendre un appel important</strong></p>
 <p><strong>Bloquant</strong> : vous restez assis près du téléphone sans rien faire jusqu'à ce qu'il sonne. <strong>Non bloquant</strong> : vous continuez vos occupations et vous allez regarder de temps en temps si quelqu'un a appelé.</p></td>
 </tr>
 </tbody>
@@ -1051,7 +1051,7 @@ Les données qui circulent en clair peuvent être lues. **TLS** (successeur de S
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><p><strong>Exemple du quotidien : la lettre scellée</strong></p>
+<td><p><strong>Exemple de la vie courante : la lettre scellée</strong></p>
 <p>Sans TLS, vos données voyagent comme une carte postale que chaque facteur peut lire. Avec TLS, elles voyagent dans une enveloppe scellée dont seul le destinataire possède la clé, et le certificat prouve que le destinataire est bien celui qu'il prétend être.</p></td>
 </tr>
 </tbody>

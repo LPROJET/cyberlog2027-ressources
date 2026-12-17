@@ -1,0 +1,97 @@
+# ThreadSanitizer sur demo_threads (branche fourni/US-13), Linux, g++ 13.3, -fsanitize=thread -g
+# Commande : ./build-tsan/demo_threads   (code de sortie 66 : ThreadSanitizer a trouvé des data races)
+
+===== SORTIE STANDARD =====
+1. Sans protection : 309979 (attendu 400000)
+2. Avec mutex      : 400000 (attendu 400000)
+3. Parking (2 places, 5 voitures) :
+  voiture 1 entre
+  voiture 2 entre
+  voiture 1 sort
+  voiture 2 sort
+  voiture 3 entre
+  voiture 4 entre
+  voiture 3 sort
+  voiture 4 sort
+  voiture 5 entre
+  voiture 5 sort
+  duree totale : 601 ms (3 vagues de 200 ms)
+
+===== SORTIE D'ERREUR (ThreadSanitizer) =====
+==================
+WARNING: ThreadSanitizer: data race (pid=731)
+  Read of size 4 at 0x7ffc6afa2310 by thread T2:
+    #0 operator() outils/demo_threads.cpp:27 (demo_threads+0x25d4)
+    #1 __invoke_impl<void, compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (demo_threads+0x400f)
+    #2 __invoke<compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (demo_threads+0x3e92)
+    #3 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (demo_threads+0x3cb6)
+    #4 operator() /usr/include/c++/13/bits/std_thread.h:299 (demo_threads+0x3ba8)
+    #5 _M_run /usr/include/c++/13/bits/std_thread.h:244 (demo_threads+0x3aca)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3)
+
+  Previous write of size 4 at 0x7ffc6afa2310 by thread T1:
+    #0 operator() outils/demo_threads.cpp:27 (demo_threads+0x25e2)
+    #1 __invoke_impl<void, compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (demo_threads+0x400f)
+    #2 __invoke<compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (demo_threads+0x3e92)
+    #3 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (demo_threads+0x3cb6)
+    #4 operator() /usr/include/c++/13/bits/std_thread.h:299 (demo_threads+0x3ba8)
+    #5 _M_run /usr/include/c++/13/bits/std_thread.h:244 (demo_threads+0x3aca)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1f310)
+
+  Thread T2 (tid=734, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0)
+    #2 compteurSansProtection outils/demo_threads.cpp:26 (demo_threads+0x2678)
+    #3 main outils/demo_threads.cpp:72 (demo_threads+0x2e78)
+
+  Thread T1 (tid=733, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0)
+    #2 compteurSansProtection outils/demo_threads.cpp:26 (demo_threads+0x2678)
+    #3 main outils/demo_threads.cpp:72 (demo_threads+0x2e78)
+
+SUMMARY: ThreadSanitizer: data race outils/demo_threads.cpp:27 in operator()
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=731)
+  Write of size 4 at 0x7ffc6afa2310 by thread T2:
+    #0 operator() outils/demo_threads.cpp:27 (demo_threads+0x25e2)
+    #1 __invoke_impl<void, compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (demo_threads+0x400f)
+    #2 __invoke<compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (demo_threads+0x3e92)
+    #3 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (demo_threads+0x3cb6)
+    #4 operator() /usr/include/c++/13/bits/std_thread.h:299 (demo_threads+0x3ba8)
+    #5 _M_run /usr/include/c++/13/bits/std_thread.h:244 (demo_threads+0x3aca)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3)
+
+  Previous write of size 4 at 0x7ffc6afa2310 by thread T1:
+    #0 operator() outils/demo_threads.cpp:27 (demo_threads+0x25e2)
+    #1 __invoke_impl<void, compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (demo_threads+0x400f)
+    #2 __invoke<compteurSansProtection()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (demo_threads+0x3e92)
+    #3 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (demo_threads+0x3cb6)
+    #4 operator() /usr/include/c++/13/bits/std_thread.h:299 (demo_threads+0x3ba8)
+    #5 _M_run /usr/include/c++/13/bits/std_thread.h:244 (demo_threads+0x3aca)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1f310)
+
+  Thread T2 (tid=734, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0)
+    #2 compteurSansProtection outils/demo_threads.cpp:26 (demo_threads+0x2678)
+    #3 main outils/demo_threads.cpp:72 (demo_threads+0x2e78)
+
+  Thread T1 (tid=733, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0)
+    #2 compteurSansProtection outils/demo_threads.cpp:26 (demo_threads+0x2678)
+    #3 main outils/demo_threads.cpp:72 (demo_threads+0x2e78)
+
+SUMMARY: ThreadSanitizer: data race outils/demo_threads.cpp:27 in operator()
+==================
+ThreadSanitizer: reported 2 warnings
