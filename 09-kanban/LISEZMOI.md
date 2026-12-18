@@ -5,8 +5,8 @@ Pages HTML autonomes (aucune installation, aucun serveur).
 | Fichier | Pour qui |
 | --- | --- |
 | `index.html` | Page d'accueil avec les liens |
-| `kanban-cyberlog-groupe1.html` | Postes étudiants du groupe 1 (3 binômes) |
-| `kanban-cyberlog-groupe2.html` | Postes étudiants du groupe 2 (4 binômes) |
+| `kanban-cyberlog-g23b.html` | Postes étudiants du groupe G23B (3 binômes) |
+| `kanban-cyberlog-g14b.html` | Postes étudiants du groupe G14B (4 binômes) |
 | `kanban-cyberlog-deux-groupes.html` | Poste pédagogique (les deux groupes) |
 
 ## En local (sans Internet)

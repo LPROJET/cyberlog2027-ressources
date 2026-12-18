@@ -3,7 +3,7 @@
 Dépôt **public** du mini-projet Cyber CyberLog (BTS CIEL option IR, 6 séances de 2 h : S1, S2, S3, S3 bis, S4, S5 = soutenances, 2 sprints, travail en binômes).
 
 - Page d'accueil : [index.html](index.html) (avec GitHub Pages : https://lprojet.github.io/cyberlog2027-ressources/).
-- Pages : [tout](tout.html) · [pour tous](tous.html) · [groupe 1](g1.html) · [groupe 2](g2.html) · [séances](seances.html) · [présentations](presentations.html) · [imprimer](imprimer.html) · [kanban](09-kanban/index.html).
+- Pages : [tout](tout.html) · [pour tous](tous.html) · [groupe G23B](g23b.html) · [groupe G14B](g14b.html) · [séances](seances.html) · [présentations](presentations.html) · [imprimer](imprimer.html) · [kanban](09-kanban/index.html).
 - Liste des dépôts : [LIENS.md](LIENS.md).
 - Index par mot-clé (séance, type, sujet) : [INDEX-PAR-MOTS-CLES.md](INDEX-PAR-MOTS-CLES.md).
 
@@ -13,32 +13,32 @@ Les documents sont en PDF (lecture et impression), Word (modifiable) et Markdown
 
 Un guide pas à pas par binôme et par groupe, séance par séance.
 
-- **Guide du binôme Groupe 1, B1** : [PDF](02-guides-binomes/guide-g1-b1.pdf) · [Word](02-guides-binomes/guide-g1-b1.docx) · [Markdown](02-guides-binomes/guide-g1-b1.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
-- **Guide du binôme Groupe 1, B2** : [PDF](02-guides-binomes/guide-g1-b2.pdf) · [Word](02-guides-binomes/guide-g1-b2.docx) · [Markdown](02-guides-binomes/guide-g1-b2.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
-- **Guide du binôme Groupe 1, B3** : [PDF](02-guides-binomes/guide-g1-b3.pdf) · [Word](02-guides-binomes/guide-g1-b3.docx) · [Markdown](02-guides-binomes/guide-g1-b3.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
-- **Guide du binôme Groupe 2, B1** : [PDF](02-guides-binomes/guide-g2-b1.pdf) · [Word](02-guides-binomes/guide-g2-b1.docx) · [Markdown](02-guides-binomes/guide-g2-b1.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
-- **Guide du binôme Groupe 2, B2** : [PDF](02-guides-binomes/guide-g2-b2.pdf) · [Word](02-guides-binomes/guide-g2-b2.docx) · [Markdown](02-guides-binomes/guide-g2-b2.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
-- **Guide du binôme Groupe 2, B3** : [PDF](02-guides-binomes/guide-g2-b3.pdf) · [Word](02-guides-binomes/guide-g2-b3.docx) · [Markdown](02-guides-binomes/guide-g2-b3.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
-- **Guide du binôme Groupe 2, B4** : [PDF](02-guides-binomes/guide-g2-b4.pdf) · [Word](02-guides-binomes/guide-g2-b4.docx) · [Markdown](02-guides-binomes/guide-g2-b4.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
-- **Fiche de suivi du binôme Groupe 1, B1** : [PDF](02-guides-binomes/suivi-g1-b1.pdf) · [Word](02-guides-binomes/suivi-g1-b1.docx) · [Markdown](02-guides-binomes/suivi-g1-b1.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
-- **Fiche de suivi du binôme Groupe 1, B2** : [PDF](02-guides-binomes/suivi-g1-b2.pdf) · [Word](02-guides-binomes/suivi-g1-b2.docx) · [Markdown](02-guides-binomes/suivi-g1-b2.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
-- **Fiche de suivi du binôme Groupe 1, B3** : [PDF](02-guides-binomes/suivi-g1-b3.pdf) · [Word](02-guides-binomes/suivi-g1-b3.docx) · [Markdown](02-guides-binomes/suivi-g1-b3.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
-- **Fiche de suivi du binôme Groupe 2, B1** : [PDF](02-guides-binomes/suivi-g2-b1.pdf) · [Word](02-guides-binomes/suivi-g2-b1.docx) · [Markdown](02-guides-binomes/suivi-g2-b1.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
-- **Fiche de suivi du binôme Groupe 2, B2** : [PDF](02-guides-binomes/suivi-g2-b2.pdf) · [Word](02-guides-binomes/suivi-g2-b2.docx) · [Markdown](02-guides-binomes/suivi-g2-b2.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
-- **Fiche de suivi du binôme Groupe 2, B3** : [PDF](02-guides-binomes/suivi-g2-b3.pdf) · [Word](02-guides-binomes/suivi-g2-b3.docx) · [Markdown](02-guides-binomes/suivi-g2-b3.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
-- **Fiche de suivi du binôme Groupe 2, B4** : [PDF](02-guides-binomes/suivi-g2-b4.pdf) · [Word](02-guides-binomes/suivi-g2-b4.docx) · [Markdown](02-guides-binomes/suivi-g2-b4.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
+- **Guide du binôme Groupe G23B, B1** : [PDF](02-guides-binomes/guide-g23b-b1.pdf) · [Word](02-guides-binomes/guide-g23b-b1.docx) · [Markdown](02-guides-binomes/guide-g23b-b1.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
+- **Guide du binôme Groupe G23B, B2** : [PDF](02-guides-binomes/guide-g23b-b2.pdf) · [Word](02-guides-binomes/guide-g23b-b2.docx) · [Markdown](02-guides-binomes/guide-g23b-b2.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
+- **Guide du binôme Groupe G23B, B3** : [PDF](02-guides-binomes/guide-g23b-b3.pdf) · [Word](02-guides-binomes/guide-g23b-b3.docx) · [Markdown](02-guides-binomes/guide-g23b-b3.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
+- **Guide du binôme Groupe G14B, B1** : [PDF](02-guides-binomes/guide-g14b-b1.pdf) · [Word](02-guides-binomes/guide-g14b-b1.docx) · [Markdown](02-guides-binomes/guide-g14b-b1.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
+- **Guide du binôme Groupe G14B, B2** : [PDF](02-guides-binomes/guide-g14b-b2.pdf) · [Word](02-guides-binomes/guide-g14b-b2.docx) · [Markdown](02-guides-binomes/guide-g14b-b2.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
+- **Guide du binôme Groupe G14B, B3** : [PDF](02-guides-binomes/guide-g14b-b3.pdf) · [Word](02-guides-binomes/guide-g14b-b3.docx) · [Markdown](02-guides-binomes/guide-g14b-b3.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
+- **Guide du binôme Groupe G14B, B4** : [PDF](02-guides-binomes/guide-g14b-b4.pdf) · [Word](02-guides-binomes/guide-g14b-b4.docx) · [Markdown](02-guides-binomes/guide-g14b-b4.md). Stories, rôles, séance par séance (S1, S2, S3, S3 bis, S4, S5), branches, relecteur.
+- **Fiche de suivi du binôme Groupe G23B, B1** : [PDF](02-guides-binomes/suivi-g23b-b1.pdf) · [Word](02-guides-binomes/suivi-g23b-b1.docx) · [Markdown](02-guides-binomes/suivi-g23b-b1.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
+- **Fiche de suivi du binôme Groupe G23B, B2** : [PDF](02-guides-binomes/suivi-g23b-b2.pdf) · [Word](02-guides-binomes/suivi-g23b-b2.docx) · [Markdown](02-guides-binomes/suivi-g23b-b2.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
+- **Fiche de suivi du binôme Groupe G23B, B3** : [PDF](02-guides-binomes/suivi-g23b-b3.pdf) · [Word](02-guides-binomes/suivi-g23b-b3.docx) · [Markdown](02-guides-binomes/suivi-g23b-b3.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
+- **Fiche de suivi du binôme Groupe G14B, B1** : [PDF](02-guides-binomes/suivi-g14b-b1.pdf) · [Word](02-guides-binomes/suivi-g14b-b1.docx) · [Markdown](02-guides-binomes/suivi-g14b-b1.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
+- **Fiche de suivi du binôme Groupe G14B, B2** : [PDF](02-guides-binomes/suivi-g14b-b2.pdf) · [Word](02-guides-binomes/suivi-g14b-b2.docx) · [Markdown](02-guides-binomes/suivi-g14b-b2.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
+- **Fiche de suivi du binôme Groupe G14B, B3** : [PDF](02-guides-binomes/suivi-g14b-b3.pdf) · [Word](02-guides-binomes/suivi-g14b-b3.docx) · [Markdown](02-guides-binomes/suivi-g14b-b3.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
+- **Fiche de suivi du binôme Groupe G14B, B4** : [PDF](02-guides-binomes/suivi-g14b-b4.pdf) · [Word](02-guides-binomes/suivi-g14b-b4.docx) · [Markdown](02-guides-binomes/suivi-g14b-b4.md). À imprimer : stories du binôme, étapes de chaque PR, séances et Scrum Master, liste avant soutenance.
 
 ## Guides de codage pas à pas
 
 Un guide par binôme : tests à trous, TODO un par un, vérifications, commits, fin de story.
 
-- **Guide de codage pas à pas Groupe 1, B1** : [PDF](03-guides-codage/codage-g1-b1.pdf) · [Word](03-guides-codage/codage-g1-b1.docx) · [Markdown](03-guides-codage/codage-g1-b1.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
-- **Guide de codage pas à pas Groupe 1, B2** : [PDF](03-guides-codage/codage-g1-b2.pdf) · [Word](03-guides-codage/codage-g1-b2.docx) · [Markdown](03-guides-codage/codage-g1-b2.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
-- **Guide de codage pas à pas Groupe 1, B3** : [PDF](03-guides-codage/codage-g1-b3.pdf) · [Word](03-guides-codage/codage-g1-b3.docx) · [Markdown](03-guides-codage/codage-g1-b3.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
-- **Guide de codage pas à pas Groupe 2, B1** : [PDF](03-guides-codage/codage-g2-b1.pdf) · [Word](03-guides-codage/codage-g2-b1.docx) · [Markdown](03-guides-codage/codage-g2-b1.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
-- **Guide de codage pas à pas Groupe 2, B2** : [PDF](03-guides-codage/codage-g2-b2.pdf) · [Word](03-guides-codage/codage-g2-b2.docx) · [Markdown](03-guides-codage/codage-g2-b2.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
-- **Guide de codage pas à pas Groupe 2, B3** : [PDF](03-guides-codage/codage-g2-b3.pdf) · [Word](03-guides-codage/codage-g2-b3.docx) · [Markdown](03-guides-codage/codage-g2-b3.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
-- **Guide de codage pas à pas Groupe 2, B4** : [PDF](03-guides-codage/codage-g2-b4.pdf) · [Word](03-guides-codage/codage-g2-b4.docx) · [Markdown](03-guides-codage/codage-g2-b4.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
+- **Guide de codage pas à pas Groupe G23B, B1** : [PDF](03-guides-codage/codage-g23b-b1.pdf) · [Word](03-guides-codage/codage-g23b-b1.docx) · [Markdown](03-guides-codage/codage-g23b-b1.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
+- **Guide de codage pas à pas Groupe G23B, B2** : [PDF](03-guides-codage/codage-g23b-b2.pdf) · [Word](03-guides-codage/codage-g23b-b2.docx) · [Markdown](03-guides-codage/codage-g23b-b2.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
+- **Guide de codage pas à pas Groupe G23B, B3** : [PDF](03-guides-codage/codage-g23b-b3.pdf) · [Word](03-guides-codage/codage-g23b-b3.docx) · [Markdown](03-guides-codage/codage-g23b-b3.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
+- **Guide de codage pas à pas Groupe G14B, B1** : [PDF](03-guides-codage/codage-g14b-b1.pdf) · [Word](03-guides-codage/codage-g14b-b1.docx) · [Markdown](03-guides-codage/codage-g14b-b1.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
+- **Guide de codage pas à pas Groupe G14B, B2** : [PDF](03-guides-codage/codage-g14b-b2.pdf) · [Word](03-guides-codage/codage-g14b-b2.docx) · [Markdown](03-guides-codage/codage-g14b-b2.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
+- **Guide de codage pas à pas Groupe G14B, B3** : [PDF](03-guides-codage/codage-g14b-b3.pdf) · [Word](03-guides-codage/codage-g14b-b3.docx) · [Markdown](03-guides-codage/codage-g14b-b3.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
+- **Guide de codage pas à pas Groupe G14B, B4** : [PDF](03-guides-codage/codage-g14b-b4.pdf) · [Word](03-guides-codage/codage-g14b-b4.docx) · [Markdown](03-guides-codage/codage-g14b-b4.md). TODO par TODO : tests à trous, étapes, vérifications, commits, fin de story.
 
 ## Fiches des stories
 
